@@ -1,0 +1,7 @@
+<div [class]="classes()" [ariaOrientation]="decorative() ? undefined : orientation()">
+  @if (hasLabel()) {
+  <span class="v-divider__label">
+    <ng-content />
+  </span>
+  }
+</div>

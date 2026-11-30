@@ -1,0 +1,17 @@
+<span
+  [class]="classes()"
+  [style.--spinner-size]="cssSize()"
+  [ariaLabel]="label() || undefined"
+  [ariaHidden]="label() ? 'status' : 'true'"
+>
+  @switch (variant()) { @case ('blocks') {
+  <span class="v-spinner__block"></span>
+  <span class="v-spinner__block"></span>
+  <span class="v-spinner__block"></span>
+  <span class="v-spinner__block"></span>
+  } @case ('bars') {
+  <span class="v-spinner__bar"></span>
+  <span class="v-spinner__bar"></span>
+  <span class="v-spinner__bar"></span>
+  } }
+</span>
