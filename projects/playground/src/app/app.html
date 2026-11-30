@@ -12,7 +12,7 @@
         Variant
         <select [value]="variant()" (change)="setVariant($event)">
           @for (value of variants; track value) {
-            <option [value]="value">{{ value }}</option>
+          <option [value]="value">{{ value }}</option>
           }
         </select>
       </label>
@@ -21,7 +21,7 @@
         Size
         <select [value]="size()" (change)="setSize($event)">
           @for (value of sizes; track value) {
-            <option [value]="value">{{ value }}</option>
+          <option [value]="value">{{ value }}</option>
           }
         </select>
       </label>
@@ -44,25 +44,25 @@
 
     <div class="preview">
       @if (asLink()) {
-        <a
-          href="/"
-          mrjButton
-          [variant]="variant()"
-          [size]="size()"
-          [loading]="loading()"
-          [disabled]="disabled()"
-          >Button</a
-        >
+      <a
+        href="/"
+        mrjButton
+        [variant]="variant()"
+        [size]="size()"
+        [loading]="loading()"
+        [disabled]="disabled()"
+        >Button</a
+      >
       } @else {
-        <button
-          mrjButton
-          [variant]="variant()"
-          [size]="size()"
-          [loading]="loading()"
-          [disabled]="disabled()"
-        >
-          Button
-        </button>
+      <button
+        mrjButton
+        [variant]="variant()"
+        [size]="size()"
+        [loading]="loading()"
+        [disabled]="disabled()"
+      >
+        Button
+      </button>
       }
     </div>
 
@@ -73,7 +73,7 @@
     <h2>Variants</h2>
     <div class="row">
       @for (value of variants; track value) {
-        <button mrjButton [variant]="value">{{ value }}</button>
+      <button mrjButton [variant]="value">{{ value }}</button>
       }
     </div>
   </section>
@@ -82,7 +82,7 @@
     <h2>Sizes</h2>
     <div class="row">
       @for (value of sizes; track value) {
-        <button mrjButton variant="primary" [size]="value">{{ value }}</button>
+      <button mrjButton variant="primary" [size]="value">{{ value }}</button>
       }
     </div>
   </section>
@@ -101,11 +101,13 @@
 
     <div class="row">
       @for (value of badgeVariants; track value) {
-        <mrj-badge [variant]="value">{{ value }}</mrj-badge>
+      <mrj-badge [variant]="value">{{ value }}</mrj-badge>
       }
     </div>
 
-    <pre class="snippet"><code>&lt;mrj-badge variant="success"&gt;success&lt;/mrj-badge&gt;</code></pre>
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-badge variant="success"&gt;success&lt;/mrj-badge&gt;</code></pre>
   </section>
 
   <section class="panel">
@@ -125,21 +127,23 @@
   </section>
 
   <section class="panel">
-    <h2>Icon</h2>
+    <div mrjStack align="center" [gap]="2">
+      <h2>Icon</h2>
+      <mrj-badge variant="secondary">{{ iconNames.length }}</mrj-badge>
+    </div>
 
-    <div class="row">
+    <div mrjGrid [cols]="8" minColWidth="5rem" [gap]="3">
       @for (value of iconNames; track value) {
-        <mrj-icon [name]="value" [label]="value" />
+      <div mrjStack direction="column" align="center" [gap]="1">
+        <mrj-icon [name]="value" size="lg" [label]="value" />
+        <span class="icon-name">{{ value }}</span>
+      </div>
       }
     </div>
 
-    <div class="row">
-      @for (value of iconSizes; track value) {
-        <mrj-icon name="shield" [size]="value" [label]="value.toString()" />
-      }
-    </div>
-
-    <pre class="snippet"><code>&lt;mrj-icon name="search" size="lg" label="Search" /&gt;</code></pre>
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-icon name="search" size="lg" label="Search" /&gt;</code></pre>
   </section>
 
   <section class="panel">
@@ -147,16 +151,18 @@
 
     <div class="row">
       @for (value of spinnerVariants; track value) {
-        <mrj-spinner [variant]="value" [label]="value" />
+      <mrj-spinner [variant]="value" [label]="value" />
       }
     </div>
 
     <div class="row">
       @for (value of spinnerSizes; track value) {
-        <mrj-spinner variant="ring" [size]="value" [label]="value.toString()" />
+      <mrj-spinner variant="ring" [size]="value" [label]="value.toString()" />
       }
     </div>
 
-    <pre class="snippet"><code>&lt;mrj-spinner variant="bars" size="lg" label="Loading" /&gt;</code></pre>
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-spinner variant="bars" size="lg" label="Loading" /&gt;</code></pre>
   </section>
 </main>

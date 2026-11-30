@@ -6,17 +6,19 @@ import {
   ButtonSize,
   ButtonVariant,
   Divider,
+  Grid,
   Icon,
+  ICONS,
   IconName,
-  IconSize,
   Spinner,
   SpinnerSize,
   SpinnerVariant,
+  Stack,
 } from 'ui';
 
 @Component({
   selector: 'app-root',
-  imports: [Badge, Button, Divider, Icon, Spinner],
+  imports: [Badge, Button, Divider, Grid, Icon, Spinner, Stack],
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
@@ -30,17 +32,7 @@ export class App {
     'info',
   ];
 
-  protected readonly iconNames: readonly IconName[] = [
-    'eye',
-    'search',
-    'bell',
-    'settings',
-    'user',
-    'trash',
-    'download',
-    'check',
-  ];
-  protected readonly iconSizes: readonly IconSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+  protected readonly iconNames = Object.keys(ICONS) as IconName[];
 
   protected readonly spinnerVariants: readonly SpinnerVariant[] = ['blocks', 'bars', 'ring'];
   protected readonly spinnerSizes: readonly SpinnerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];

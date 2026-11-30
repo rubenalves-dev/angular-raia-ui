@@ -1,0 +1,27 @@
+.v-grid {
+  --grid-min: 16rem; /* minimum column width */
+  --grid-max: 1fr; /* maximum column width */
+  --grid-gap: 1rem; /* gap between items */
+  --grid-gap-x: var(--grid-gap);
+  --grid-gap-y: var(--grid-gap);
+  --grid-max-cols: 4;
+  --grid-align: stretch;
+
+  /* internal: the narrowest a column may be so that more than
+       --grid-max-cols can never fit in the row */
+  --_gaps-total: calc((var(--grid-max-cols) - 1) * var(--grid-gap-x));
+  --_col-min: max(var(--grid-min), calc((100% - var(--_gaps-total)) / var(--grid-max-cols)));
+
+  display: grid;
+  column-gap: var(--grid-gap-x);
+  row-gap: var(--grid-gap-y);
+  align-items: var(--grid-align);
+
+  &--fit {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--_col-min), 100%), var(--grid-max)));
+  }
+
+  &--fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--_col-min), 100%), var(--grid-max)));
+  }
+}

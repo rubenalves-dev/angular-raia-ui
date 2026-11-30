@@ -1,4 +1,4 @@
-import { Component, input, ViewEncapsulation } from '@angular/core';
+import { Component, computed, input, ViewEncapsulation } from '@angular/core';
 
 export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'success' | 'info';
 
@@ -11,4 +11,8 @@ export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' |
 })
 export class Badge {
   readonly variant = input<BadgeVariant>('default');
+
+  readonly classes = computed(() => {
+    return ['v-badge', `v-badge--${this.variant()}`];
+  });
 }

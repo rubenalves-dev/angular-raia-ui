@@ -7,6 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { Spinner } from '../spinner/spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
@@ -15,7 +16,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
   selector: 'a[mrjButton], button[mrjButton]',
   template: `
     @if (loading()) {
-      <!-- <mrj-spinner /> -->
+      <mrj-spinner />
     }
     <ng-content />
   `,
@@ -30,6 +31,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
     '(click)': 'onClick($event)',
   },
   encapsulation: ViewEncapsulation.None,
+  imports: [Spinner],
 })
 export class Button {
   private readonly el = inject(ElementRef<HTMLButtonElement | HTMLAnchorElement>);

@@ -3,6 +3,8 @@
  */
 
 export * from './lib/ui';
+export * from './lib/components/layout/grid/grid';
+export * from './lib/components/layout/stack/stack';
 export * from './lib/components/primitive/badge/badge';
 export * from './lib/components/primitive/button/button';
 export * from './lib/components/primitive/divider/divider';
