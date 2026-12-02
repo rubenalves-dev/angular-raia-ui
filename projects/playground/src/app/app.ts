@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
+import { disabled, form, FormField, required, schema } from '@angular/forms/signals';
 import {
   Badge,
   BadgeVariant,
@@ -12,8 +13,9 @@ import {
   Divider,
   Grid,
   Icon,
-  ICONS,
   IconName,
+  ICONS,
+  Input,
   RadioGroup,
   RadioGroupOrientation,
   RadioOption,
@@ -21,6 +23,8 @@ import {
   SpinnerSize,
   SpinnerVariant,
   Stack,
+  Textarea,
+  TextareaResize,
   Toggle,
 } from 'ui';
 
@@ -33,11 +37,14 @@ import {
     Combobox,
     DatePicker,
     Divider,
+    FormField,
     Grid,
     Icon,
+    Input,
     RadioGroup,
     Spinner,
     Stack,
+    Textarea,
     Toggle,
   ],
   styleUrl: './app.scss',
@@ -105,6 +112,30 @@ export class App {
   protected readonly radioInvalid = signal(false);
   protected readonly radioRequired = signal(false);
   protected readonly radioOrientation = signal<RadioGroupOrientation>('vertical');
+
+  protected readonly inputModel = signal({ name: '', bio: '' });
+  protected readonly inputDisabled = signal(false);
+  protected readonly inputRequired = signal(false);
+  protected readonly textareaRows = signal(2);
+  protected readonly textareaResize = signal<TextareaResize>('vertical');
+  protected readonly textareaResizeOptions: readonly TextareaResize[] = [
+    'none',
+    'vertical',
+    'horizontal',
+    'both',
+  ];
+  protected readonly textareaAutoResize = signal(false);
+  protected readonly textareaDisabled = signal(false);
+  protected readonly textareaRequired = signal(false);
+  protected readonly inputForm = form(
+    this.inputModel,
+    schema((path) => {
+      disabled(path.name, { when: () => this.inputDisabled() });
+      required(path.name, { when: () => this.inputRequired() });
+      disabled(path.bio, { when: () => this.textareaDisabled() });
+      required(path.bio, { when: () => this.textareaRequired() });
+    }),
+  );
 
   protected readonly variant = signal<ButtonVariant>('primary');
   protected readonly size = signal<ButtonSize>('md');
@@ -212,8 +243,34 @@ export class App {
   }
 
   protected setRadioOrientation(event: Event) {
-    this.radioOrientation.set(
-      (event.target as HTMLSelectElement).value as RadioGroupOrientation,
-    );
+    this.radioOrientation.set((event.target as HTMLSelectElement).value as RadioGroupOrientation);
+  }
+
+  protected setInputDisabled(event: Event) {
+    this.inputDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setInputRequired(event: Event) {
+    this.inputRequired.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setTextareaRows(event: Event) {
+    this.textareaRows.set(Number((event.target as HTMLSelectElement).value));
+  }
+
+  protected setTextareaResize(event: Event) {
+    this.textareaResize.set((event.target as HTMLSelectElement).value as TextareaResize);
+  }
+
+  protected setTextareaAutoResize(event: Event) {
+    this.textareaAutoResize.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setTextareaDisabled(event: Event) {
+    this.textareaDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setTextareaRequired(event: Event) {
+    this.textareaRequired.set((event.target as HTMLInputElement).checked);
   }
 }

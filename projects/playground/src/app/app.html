@@ -358,4 +358,96 @@
       class="snippet"
     ><code>&lt;mrj-radio-group [options]="options" [(value)]="value" /&gt;</code></pre>
   </section>
+
+  <section class="panel">
+    <h2>Input</h2>
+
+    <div class="controls">
+      <label class="controls__check">
+        <input type="checkbox" [checked]="inputDisabled()" (change)="setInputDisabled($event)" />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="inputRequired()" (change)="setInputRequired($event)" />
+        Required
+      </label>
+    </div>
+
+    <div class="row">
+      <input mrjInput [formField]="inputForm.name" placeholder="Name" />
+      <span class="icon-name">{{ inputModel().name || 'Empty' }}</span>
+    </div>
+
+    <pre
+      class="snippet"
+    ><code>&lt;input mrjInput [formField]="form.name" placeholder="Name" /&gt;</code></pre>
+  </section>
+
+  <section class="panel">
+    <h2>Textarea</h2>
+
+    <div class="controls">
+      <label>
+        Rows
+        <select [value]="textareaRows()" (change)="setTextareaRows($event)">
+          @for (rows of [2, 3, 4, 6]; track rows) {
+            <option [value]="rows">{{ rows }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Resize
+        <select [value]="textareaResize()" (change)="setTextareaResize($event)">
+          @for (resize of textareaResizeOptions; track resize) {
+            <option [value]="resize">{{ resize }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="textareaAutoResize()"
+          (change)="setTextareaAutoResize($event)"
+        />
+        Auto resize
+      </label>
+
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="textareaDisabled()"
+          (change)="setTextareaDisabled($event)"
+        />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="textareaRequired()"
+          (change)="setTextareaRequired($event)"
+        />
+        Required
+      </label>
+    </div>
+
+    <div class="row">
+      <textarea
+        mrjTextarea
+        [formField]="inputForm.bio"
+        [rows]="textareaRows()"
+        [resize]="textareaResize()"
+        [autoResize]="textareaAutoResize()"
+        placeholder="Biography"
+      ></textarea>
+      <span class="icon-name">{{ inputModel().bio || 'Empty' }}</span>
+    </div>
+
+    <pre
+      class="snippet"
+    ><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
+  </section>
 </main>
