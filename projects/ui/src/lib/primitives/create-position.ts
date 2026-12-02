@@ -1,16 +1,9 @@
-import { signal } from '@angular/core';
+import { computed, effect, Signal, signal } from '@angular/core';
 
 export type Placement =
-  | 'top-start'
-  | 'top-center'
-  | 'top-end'
-  | 'bottom-start'
-  | 'bottom-center'
-  | 'bottom-end'
-  | 'inline-start'
-  | 'inline-end';
+  'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'right';
 
-type Side = 'top' | 'bottom' | 'inline-start' | 'inline-end';
+type Side = 'top' | 'bottom' | 'left' | 'right';
 type Alignment = 'start' | 'center' | 'end';
 
 export interface Position {
@@ -23,204 +16,252 @@ export interface PositionOptions {
   offset?: number;
   padding?: number;
   flip?: boolean;
+  matchWidth?: boolean;
+  hideWhenDetached?: boolean;
+  open?: () => boolean;
+  onAnchorHidden?: () => void;
 }
 
-interface ParsedPlacement {
-  side: Side;
-  alignment: Alignment;
+export interface PositionResult {
+  readonly x: Signal<number>;
+  readonly y: Signal<number>;
+  readonly placement: Signal<Placement>;
+  readonly hidden: Signal<boolean>;
+  readonly anchor: Signal<HTMLElement | undefined>;
+  readonly floating: Signal<HTMLElement | undefined>;
+  readonly setAnchor: (element: HTMLElement | undefined) => void;
+  readonly setFloating: (element: HTMLElement | undefined) => void;
+  readonly update: () => void;
+  readonly styles: Signal<Record<string, string | number | undefined>>;
 }
 
 const OPPOSITE: Record<Side, Side> = {
   top: 'bottom',
   bottom: 'top',
-  'inline-start': 'inline-end',
-  'inline-end': 'inline-start',
+  left: 'right',
+  right: 'left',
 };
 
-/**
- * Converts a placement into its side and alignment.
- */
-function parsePlacement(placement: Placement): ParsedPlacement {
-  const [side, alignment = 'center'] = placement.split('-');
+function parsePlacement(placement: Placement): { side: Side; alignment: Alignment } {
+  const [side, alignment] = placement.split('-');
 
   return {
     side: side as Side,
-    alignment: alignment as Alignment,
+    alignment: (alignment as Alignment | undefined) ?? 'center',
   };
 }
 
-/**
- * Returns the opposite placement while preserving alignment.
- */
 function getOppositePlacement(placement: Placement): Placement {
   const { side, alignment } = parsePlacement(placement);
 
-  return `${OPPOSITE[side]}-${alignment}` as Placement;
+  return (alignment === 'center' ? OPPOSITE[side] : `${OPPOSITE[side]}-${alignment}`) as Placement;
 }
 
-/**
- * Calculates the position of the floating element.
- */
-function calculatePosition(
-  anchor: DOMRect,
-  floating: DOMRect,
-  placement: Placement,
-  offset: number,
-): Position {
-  const { side, alignment } = parsePlacement(placement);
-
-  let top: number;
-  let left: number;
-
-  // Vertical positioning
-  switch (side) {
-    case 'top':
-      top = anchor.top - floating.height - offset;
-      break;
-
-    case 'bottom':
-      top = anchor.bottom + offset;
-      break;
-
-    case 'inline-start':
-    case 'inline-end':
-      top = anchor.top + (anchor.height - floating.height) / 2;
-      break;
-  }
-
-  // Horizontal positioning
-  switch (side) {
-    case 'inline-start':
-      left = anchor.left - floating.width - offset;
-      break;
-
-    case 'inline-end':
-      left = anchor.right + offset;
-      break;
-
-    default:
-      switch (alignment) {
-        case 'center':
-          left = anchor.left + (anchor.width - floating.width) / 2;
-          break;
-
-        case 'end':
-          left = anchor.right - floating.width;
-          break;
-
-        default:
-          left = anchor.left;
-          break;
-      }
-  }
-
-  return { top, left };
-}
-
-/**
- * Checks whether there is enough viewport space
- * for a floating element on the requested side.
- */
-function hasEnoughSpace(
-  anchor: DOMRect,
-  floating: DOMRect,
-  placement: Placement,
-  offset: number,
-  padding: number,
-): boolean {
-  const { side } = parsePlacement(placement);
-
-  switch (side) {
-    case 'top':
-      return anchor.top >= floating.height + offset + padding;
-
-    case 'bottom':
-      return window.innerHeight - anchor.bottom >= floating.height + offset + padding;
-
-    case 'inline-start':
-      return anchor.left >= floating.width + offset + padding;
-
-    case 'inline-end':
-      return window.innerWidth - anchor.right >= floating.width + offset + padding;
-  }
-}
-
-/**
- * Keeps a coordinate within viewport boundaries.
- */
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(value, Math.max(min, max)));
 }
 
 /**
- * Creates reactive positioning for a floating element.
+ * Reactive positioning for a floating element.
+ *
+ * Elements are provided through `setAnchor` / `setFloating`, so either one may be
+ * `undefined` until it is mounted (e.g. a floating element rendered inside `@if`).
+ * Observers and listeners are (re)attached only while both elements exist and the
+ * optional `open` accessor returns `true`.
+ *
+ * Must be called in an injection context (field initializer or constructor).
  */
-export function createPosition(
-  anchorElement: HTMLElement,
-  floatingElement: HTMLElement,
-  options: PositionOptions = {},
-) {
+export function createPosition(options: PositionOptions = {}): PositionResult {
   const preferredPlacement = options.placement ?? 'bottom-start';
-  const offset = options.offset ?? 4;
+  const offset = options.offset ?? 6;
   const padding = options.padding ?? 8;
   const flip = options.flip ?? true;
+  const matchWidth = options.matchWidth ?? false;
+  const hideWhenDetached = options.hideWhenDetached ?? true;
 
-  const coordinates = signal<Position>({
-    top: 0,
-    left: 0,
-  });
+  const anchor = signal<HTMLElement | undefined>(undefined);
+  const floating = signal<HTMLElement | undefined>(undefined);
 
+  const x = signal(0);
+  const y = signal(0);
+  const width = signal<number | undefined>(undefined);
+  const ready = signal(false);
+  const hidden = signal(false);
   const placement = signal<Placement>(preferredPlacement);
 
-  function update() {
-    const anchor = anchorElement.getBoundingClientRect();
-    const floating = floatingElement.getBoundingClientRect();
+  let lastHidden = false;
 
-    let actualPlacement = preferredPlacement;
+  function computeCoords(
+    anchorRect: DOMRect,
+    floatingRect: DOMRect,
+    target: Placement,
+  ): { top: number; left: number; width?: number } {
+    const { side, alignment } = parsePlacement(target);
+    const effectiveWidth = matchWidth ? anchorRect.width : floatingRect.width;
 
-    // Flip to the opposite side if there isn't enough room.
-    if (flip && !hasEnoughSpace(anchor, floating, actualPlacement, offset, padding)) {
-      const opposite = getOppositePlacement(actualPlacement);
+    let top: number;
+    let left: number;
 
-      if (hasEnoughSpace(anchor, floating, opposite, offset, padding)) {
-        actualPlacement = opposite;
+    if (side === 'top') {
+      top = anchorRect.top - floatingRect.height - offset;
+    } else if (side === 'bottom') {
+      top = anchorRect.bottom + offset;
+    } else {
+      top = anchorRect.top + (anchorRect.height - floatingRect.height) / 2;
+    }
+
+    if (side === 'left') {
+      left = anchorRect.left - effectiveWidth - offset;
+    } else if (side === 'right') {
+      left = anchorRect.right + offset;
+    } else if (alignment === 'start') {
+      left = anchorRect.left;
+    } else if (alignment === 'end') {
+      left = anchorRect.right - effectiveWidth;
+    } else {
+      left = anchorRect.left + (anchorRect.width - effectiveWidth) / 2;
+    }
+
+    return { top, left, width: matchWidth ? effectiveWidth : undefined };
+  }
+
+  function handleVisibility(outOfView: boolean): void {
+    if (!hideWhenDetached) {
+      lastHidden = false;
+      hidden.set(false);
+      return;
+    }
+
+    if (lastHidden === outOfView) return;
+
+    lastHidden = outOfView;
+    hidden.set(outOfView);
+
+    if (outOfView) options.onAnchorHidden?.();
+  }
+
+  function update(
+    anchorElement: HTMLElement | undefined = anchor(),
+    floatingElement: HTMLElement | undefined = floating(),
+  ): void {
+    if (!anchorElement || !floatingElement) return;
+
+    const anchorRect = anchorElement.getBoundingClientRect();
+    const floatingRect = floatingElement.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    const effectiveWidth = matchWidth ? anchorRect.width : floatingRect.width;
+
+    let active = preferredPlacement;
+    let coords = computeCoords(anchorRect, floatingRect, active);
+
+    if (flip) {
+      const { side } = parsePlacement(active);
+
+      if (side === 'bottom' && coords.top + floatingRect.height > viewportHeight - padding) {
+        const opposite = getOppositePlacement(active);
+        const flipped = computeCoords(anchorRect, floatingRect, opposite);
+
+        if (flipped.top >= padding) {
+          active = opposite;
+          coords = flipped;
+        }
+      } else if (side === 'top' && coords.top < padding) {
+        const opposite = getOppositePlacement(active);
+        const flipped = computeCoords(anchorRect, floatingRect, opposite);
+
+        if (flipped.top + floatingRect.height <= viewportHeight - padding) {
+          active = opposite;
+          coords = flipped;
+        }
+      } else if (side === 'right' && coords.left + effectiveWidth > viewportWidth - padding) {
+        const opposite = getOppositePlacement(active);
+        const flipped = computeCoords(anchorRect, floatingRect, opposite);
+
+        if (flipped.left >= padding) {
+          active = opposite;
+          coords = flipped;
+        }
+      } else if (side === 'left' && coords.left < padding) {
+        const opposite = getOppositePlacement(active);
+        const flipped = computeCoords(anchorRect, floatingRect, opposite);
+
+        if (flipped.left + effectiveWidth <= viewportWidth - padding) {
+          active = opposite;
+          coords = flipped;
+        }
       }
     }
 
-    const position = calculatePosition(anchor, floating, actualPlacement, offset);
+    x.set(Math.round(clamp(coords.left, padding, viewportWidth - effectiveWidth - padding)));
+    y.set(Math.round(clamp(coords.top, padding, viewportHeight - floatingRect.height - padding)));
+    width.set(coords.width);
+    placement.set(active);
+    ready.set(true);
+  }
 
-    coordinates.set({
-      top: clamp(position.top, padding, window.innerHeight - floating.height - padding),
-      left: clamp(position.left, padding, window.innerWidth - floating.width - padding),
+  effect((onCleanup) => {
+    const anchorElement = anchor();
+    const floatingElement = floating();
+    const isOpen = options.open?.() ?? true;
+
+    if (!isOpen || !anchorElement || !floatingElement) {
+      lastHidden = false;
+      hidden.set(false);
+      ready.set(false);
+      return;
+    }
+
+    update(anchorElement, floatingElement);
+
+    const resizeObserver = new ResizeObserver(() => update(anchorElement, floatingElement));
+    resizeObserver.observe(anchorElement);
+    resizeObserver.observe(floatingElement);
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) handleVisibility(!entry.isIntersecting);
+      },
+      { threshold: 0 },
+    );
+    intersectionObserver.observe(anchorElement);
+
+    const sync = () => update(anchorElement, floatingElement);
+    window.addEventListener('scroll', sync, true);
+    window.addEventListener('resize', sync);
+
+    onCleanup(() => {
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      window.removeEventListener('scroll', sync, true);
+      window.removeEventListener('resize', sync);
     });
+  });
 
-    placement.set(actualPlacement);
-  }
+  const styles = computed<Record<string, string | number | undefined>>(() => {
+    const invisible = hidden() || !ready();
 
-  // Observe changes to the anchor and floating elements.
-  const resizeObserver = new ResizeObserver(update);
-
-  resizeObserver.observe(anchorElement);
-  resizeObserver.observe(floatingElement);
-
-  // Recalculate on viewport resize and scrolling.
-  window.addEventListener('resize', update);
-  window.addEventListener('scroll', update, true);
-
-  // Initial calculation.
-  update();
-
-  function destroy() {
-    resizeObserver.disconnect();
-
-    window.removeEventListener('resize', update);
-    window.removeEventListener('scroll', update, true);
-  }
+    return {
+      position: 'fixed',
+      top: `${y()}px`,
+      left: `${x()}px`,
+      zIndex: 60,
+      minWidth: width() !== undefined ? `${width()}px` : undefined,
+      visibility: invisible ? 'hidden' : 'visible',
+      pointerEvents: invisible ? 'none' : undefined,
+    };
+  });
 
   return {
-    coordinates,
+    x,
+    y,
     placement,
-    update,
-    destroy,
+    hidden,
+    anchor,
+    floating,
+    setAnchor: (element) => anchor.set(element),
+    setFloating: (element) => floating.set(element),
+    update: () => update(),
+    styles,
   };
 }

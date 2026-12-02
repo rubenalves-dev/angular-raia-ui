@@ -11,6 +11,7 @@ export type IconSize = keyof typeof ICON_SIZE | number | (string & {});
   styleUrl: './icon.scss',
   templateUrl: './icon.html',
   host: {
+    class: 'v-icon',
     '[attr.role]': 'label() ? "img" : null',
     '[attr.aria-label]': 'label() || null',
     '[attr.aria-hidden]': 'label() ? null : "true"',

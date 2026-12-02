@@ -1,0 +1,110 @@
+<div #pickerEl [class]="rootClasses()" (keydown)="onKeydown($event)">
+  <div #controlEl class="v-date-picker__control">
+    <input
+      #inputEl
+      type="text"
+      class="v-date-picker__input"
+      autocomplete="off"
+      [value]="inputDisplay()"
+      [placeholder]="effectivePlaceholder()"
+      [disabled]="disabled()"
+      [required]="required()"
+      [ariaExpanded]="disclosure.isOpen() ? 'true' : undefined"
+      [ariaHasPopup]="'dialog'"
+      (input)="onInputChange($event)"
+      (blur)="onInputBlur()"
+      (click)="disclosure.open()"
+    />
+
+    <div class="v-date-picker__actions">
+      @if (clearable() && value() && !disabled()) {
+        <button
+          type="button"
+          class="v-date-picker__action-btn"
+          aria-label="Clear Date"
+          tabindex="-1"
+          (click)="clearValue()"
+        >
+          <mrj-icon name="x" size="xs" />
+        </button>
+      }
+
+      <button
+        type="button"
+        class="v-date-picker__action-btn"
+        [disabled]="disabled()"
+        aria-label="Toogle calendar"
+        tabindex="-1"
+        (click)="disclosure.toggle()"
+      >
+        <mrj-icon name="calendar" size="xs" />
+      </button>
+    </div>
+  </div>
+
+  @if (disclosure.isOpen()) {
+    <div
+      #dropdownEl
+      class="v-date-picker__dropdown"
+      role="dialog"
+      aria-modal="true"
+      [style]="position.styles()"
+      [ariaLabel]="monthYearLabel()"
+    >
+      <div class="v-date-picker__header">
+        <button
+          type="button"
+          class="v-date-picker__nav-btn"
+          title="Previous month"
+          aria-label="Previous month"
+          (click)="prevMonth()"
+        >
+          <mrj-icon name="chevron-left" size="xs" />
+        </button>
+
+        <span class="v-date-picker__title">{{ monthYearLabel() }}</span>
+
+        <button
+          type="button"
+          class="v-date-picker__nav-btn"
+          title="Next month"
+          aria-label="Next month"
+          (click)="nextMonth()"
+        >
+          <mrj-icon name="chevron-right" size="xs" />
+        </button>
+      </div>
+
+      <div class="v-date-picker__weekdays">
+        @for (wd of WEEK_DAYS; track $index) {
+          <span class="v-date-picker__weekday">{{ wd }}</span>
+        }
+      </div>
+
+      <div class="v-date-picker__days-grid">
+        @for (d of calendarDays(); track $index) {
+          <button
+            type="button"
+            class="v-date-picker__day"
+            [class.v-date-picker__day--outside]="!d.isCurrentMonth"
+            [class.v-date-picker__day--today]="d.isToday"
+            [class.v-date-picker__day--selected]="d.isSelected"
+            [ariaPressed]="d.isSelected ? 'true' : undefined"
+            (click)="selectDay(d)"
+          >
+            {{ d.dayNumber }}
+          </button>
+        }
+      </div>
+
+      <div class="v-date-picker__footer">
+        <button mrjButton type="button" variant="ghost" size="sm" (click)="selectToday()">
+          Today
+        </button>
+        <button mrjButton type="button" variant="outline" size="sm" (click)="disclosure.close()">
+          Close
+        </button>
+      </div>
+    </div>
+  }
+</div>

@@ -16,18 +16,20 @@ export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
   selector: 'a[mrjButton], button[mrjButton]',
   template: `
     @if (loading()) {
-      <mrj-spinner />
+      <mrj-spinner class="v-btn__spinner" />
     }
-    <ng-content />
+    <span class="v-btn__content">
+      <ng-content />
+    </span>
   `,
   styleUrl: './button.scss',
   host: {
     '[class]': 'classes()',
     '[attr.type]': 'isButton ? type() : null',
-    '[attr.disabled]': 'isButton && disabled() ? "" : null',
-    '[attr.aria-disabled]': 'disabled() || null',
-    '[attr.aria-busy]': 'loading() || null',
-    '[attr.tabindex]': '!isButton && disabled() ? -1 : null',
+    '[attr.disabled]': 'isButton ? isDisabled() ? true : null : null',
+    '[attr.aria-disabled]': '!isButton && isDisabled() ? "true" : null',
+    '[attr.aria-busy]': 'loading() ? "true" : null',
+    '[attr.tabindex]': '!isButton && isDisabled() ? -1 : null',
     '(click)': 'onClick($event)',
   },
   encapsulation: ViewEncapsulation.None,
@@ -43,6 +45,8 @@ export class Button {
   readonly type = input<'button' | 'submit' | 'reset'>('button');
 
   protected readonly isButton = this.el.nativeElement.tagName === 'BUTTON';
+
+  readonly isDisabled = computed(() => this.disabled() || this.loading());
 
   protected readonly classes = computed(() => {
     const classes = [`v-btn`, `v-btn--${this.variant()}`, `v-btn--${this.size()}`];

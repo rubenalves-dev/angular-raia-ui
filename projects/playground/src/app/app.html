@@ -165,4 +165,40 @@
       class="snippet"
     ><code>&lt;mrj-spinner variant="bars" size="lg" label="Loading" /&gt;</code></pre>
   </section>
+
+  <section class="panel">
+    <h2>Date Picker</h2>
+
+    <div class="controls">
+      <label class="controls__check">
+        <input type="checkbox" [checked]="dateDisabled()" (change)="setDateDisabled($event)" />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="dateInvalid()" (change)="setDateInvalid($event)" />
+        Invalid
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="dateRequired()" (change)="setDateRequired($event)" />
+        Required
+      </label>
+    </div>
+
+    <div class="row">
+      <mrj-date-picker
+        [value]="dateValue()"
+        (valueChange)="setDate($event)"
+        [disabled]="dateDisabled()"
+        [invalid]="dateInvalid()"
+        [required]="dateRequired()"
+      />
+      <span class="icon-name">{{ dateValue() || 'No date selected' }}</span>
+    </div>
+
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-date-picker [(value)]="date" /&gt;</code></pre>
+  </section>
 </main>

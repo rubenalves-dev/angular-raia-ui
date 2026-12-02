@@ -5,6 +5,7 @@ import {
   Button,
   ButtonSize,
   ButtonVariant,
+  DatePicker,
   Divider,
   Grid,
   Icon,
@@ -18,7 +19,7 @@ import {
 
 @Component({
   selector: 'app-root',
-  imports: [Badge, Button, Divider, Grid, Icon, Spinner, Stack],
+  imports: [Badge, Button, DatePicker, Divider, Grid, Icon, Spinner, Stack],
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
@@ -46,6 +47,11 @@ export class App {
     'link',
   ];
   protected readonly sizes: readonly ButtonSize[] = ['sm', 'md', 'lg', 'icon'];
+
+  protected readonly dateValue = signal('');
+  protected readonly dateDisabled = signal(false);
+  protected readonly dateInvalid = signal(false);
+  protected readonly dateRequired = signal(false);
 
   protected readonly variant = signal<ButtonVariant>('primary');
   protected readonly size = signal<ButtonSize>('md');
@@ -86,5 +92,21 @@ export class App {
 
   protected setAsLink(event: Event) {
     this.asLink.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setDate(value: string) {
+    this.dateValue.set(value);
+  }
+
+  protected setDateDisabled(event: Event) {
+    this.dateDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setDateInvalid(event: Event) {
+    this.dateInvalid.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setDateRequired(event: Event) {
+    this.dateRequired.set((event.target as HTMLInputElement).checked);
   }
 }
