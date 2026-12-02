@@ -203,6 +203,10 @@ export class DatePicker implements FormValueControl<string>, AfterViewInit {
     this.inputEl()?.nativeElement.focus(options);
   }
 
+  reset(): void {
+    this.clearValue();
+  }
+
   prevMonth(): void {
     const vd = this.viewDate();
     this.viewDate.set(new Date(vd.getFullYear(), vd.getMonth() - 1, 1));

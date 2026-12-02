@@ -1,0 +1,19 @@
+<button
+  type="button"
+  role="checkbox"
+  class="v-checkbox"
+  [class.v-checkbox--checked]="checked()"
+  [class.v-checkbox--invalid]="invalid()"
+  [class.v-checkbox--disabled]="disabled()"
+  [ariaRequired]="required() ? 'true' : undefined"
+  [ariaChecked]="checked()"
+  [disabled]="disabled()"
+  (click)="toggle()"
+  (blur)="onBlur()"
+>
+  <span class="v-checkbox__box">
+    @if (checked()) {
+    <mrj-icon name="check" size="xs" class="v-checkbox__icon" />
+    }
+  </span>
+</button>

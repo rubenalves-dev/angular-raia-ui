@@ -237,4 +237,80 @@
       class="snippet"
     ><code>&lt;mrj-combobox [options]="options" [(value)]="value" /&gt;</code></pre>
   </section>
+
+  <section class="panel">
+    <h2>Toggle</h2>
+
+    <div class="controls">
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="toggleDisabled()"
+          (change)="setToggleDisabled($event)"
+        />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="toggleInvalid()" (change)="setToggleInvalid($event)" />
+        Invalid
+      </label>
+    </div>
+
+    <div class="row">
+      <mrj-toggle
+        [(checked)]="toggleChecked"
+        [disabled]="toggleDisabled()"
+        [invalid]="toggleInvalid()"
+      />
+      <span class="icon-name">{{ toggleChecked() ? 'On' : 'Off' }}</span>
+    </div>
+
+    <pre class="snippet"><code>&lt;mrj-toggle [(checked)]="checked" /&gt;</code></pre>
+  </section>
+
+  <section class="panel">
+    <h2>Checkbox</h2>
+
+    <div class="controls">
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="checkboxDisabled()"
+          (change)="setCheckboxDisabled($event)"
+        />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="checkboxInvalid()"
+          (change)="setCheckboxInvalid($event)"
+        />
+        Invalid
+      </label>
+
+      <label class="controls__check">
+        <input
+          type="checkbox"
+          [checked]="checkboxRequired()"
+          (change)="setCheckboxRequired($event)"
+        />
+        Required
+      </label>
+    </div>
+
+    <div class="row">
+      <mrj-checkbox
+        [(checked)]="checkboxChecked"
+        [disabled]="checkboxDisabled()"
+        [invalid]="checkboxInvalid()"
+        [required]="checkboxRequired()"
+      />
+      <span class="icon-name">{{ checkboxChecked() ? 'Checked' : 'Unchecked' }}</span>
+    </div>
+
+    <pre class="snippet"><code>&lt;mrj-checkbox [(checked)]="checked" /&gt;</code></pre>
+  </section>
 </main>

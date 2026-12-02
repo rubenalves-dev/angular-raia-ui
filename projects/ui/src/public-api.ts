@@ -2,9 +2,10 @@
  * Public API Surface of ui
  */
 
-export * from './lib/ui';
+export * from './lib/components/form/checkbox/checkbox';
 export * from './lib/components/form/combobox/combobox';
 export * from './lib/components/form/date-picker/date-picker';
+export * from './lib/components/form/toggle/toggle';
 export * from './lib/components/layout/grid/grid';
 export * from './lib/components/layout/stack/stack';
 export * from './lib/components/primitive/badge/badge';
@@ -13,3 +14,4 @@ export * from './lib/components/primitive/divider/divider';
 export * from './lib/components/primitive/icon/icon';
 export * from './lib/components/primitive/icon/icons';
 export * from './lib/components/primitive/spinner/spinner';
+export * from './lib/ui';

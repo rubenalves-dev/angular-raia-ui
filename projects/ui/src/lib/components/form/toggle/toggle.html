@@ -1,0 +1,17 @@
+<button
+  type="button"
+  role="switch"
+  class="v-switch"
+  [class.v-switch--checked]="checked()"
+  [class.v-switch--disabled]="disabled()"
+  [class.v-switch--invalid]="invalid()"
+  [disabled]="disabled()"
+  [ariaChecked]="checked()"
+  [ariaRequired]="required()"
+  (click)="toggle()"
+  (blur)="onBlur()"
+>
+  <span class="v-switch__track">
+    <span class="v-switch__thumb"></span>
+  </span>
+</button>

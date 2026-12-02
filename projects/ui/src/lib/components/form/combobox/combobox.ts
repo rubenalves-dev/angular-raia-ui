@@ -114,6 +114,10 @@ export class Combobox<T = unknown> implements FormValueControl<string | null>, A
     return `${this.listboxId}-opt-${index}`;
   }
 
+  reset(): void {
+    this.clearSelection();
+  }
+
   protected selectOption(option: ComboboxOption<T>) {
     if (option.disabled) return;
     this.value.set(option.value);

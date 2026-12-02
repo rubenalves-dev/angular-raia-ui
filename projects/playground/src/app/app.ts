@@ -5,6 +5,7 @@ import {
   Button,
   ButtonSize,
   ButtonVariant,
+  Checkbox,
   Combobox,
   ComboboxOption,
   DatePicker,
@@ -17,11 +18,24 @@ import {
   SpinnerSize,
   SpinnerVariant,
   Stack,
+  Toggle,
 } from 'ui';
 
 @Component({
   selector: 'app-root',
-  imports: [Badge, Button, Combobox, DatePicker, Divider, Grid, Icon, Spinner, Stack],
+  imports: [
+    Badge,
+    Button,
+    Checkbox,
+    Combobox,
+    DatePicker,
+    Divider,
+    Grid,
+    Icon,
+    Spinner,
+    Stack,
+    Toggle,
+  ],
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
@@ -66,6 +80,15 @@ export class App {
   protected readonly comboDisabled = signal(false);
   protected readonly comboInvalid = signal(false);
   protected readonly comboClearable = signal(true);
+
+  protected readonly toggleChecked = signal(false);
+  protected readonly toggleDisabled = signal(false);
+  protected readonly toggleInvalid = signal(false);
+
+  protected readonly checkboxChecked = signal(false);
+  protected readonly checkboxDisabled = signal(false);
+  protected readonly checkboxInvalid = signal(false);
+  protected readonly checkboxRequired = signal(false);
 
   protected readonly variant = signal<ButtonVariant>('primary');
   protected readonly size = signal<ButtonSize>('md');
@@ -138,5 +161,25 @@ export class App {
 
   protected setComboClearable(event: Event) {
     this.comboClearable.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setToggleDisabled(event: Event) {
+    this.toggleDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setToggleInvalid(event: Event) {
+    this.toggleInvalid.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setCheckboxDisabled(event: Event) {
+    this.checkboxDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setCheckboxInvalid(event: Event) {
+    this.checkboxInvalid.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setCheckboxRequired(event: Event) {
+    this.checkboxRequired.set((event.target as HTMLInputElement).checked);
   }
 }
