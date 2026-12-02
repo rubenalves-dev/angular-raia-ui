@@ -263,6 +263,68 @@
   </section>
 
   <section class="panel">
+    <h2>Alert</h2>
+
+    <div mrjStack direction="column" [gap]="3">
+      @for (value of alertVariants; track value) {
+        <mrj-alert
+          [variant]="value"
+          [title]="value === 'default' ? 'Heads up' : value + ' alert'"
+          description="This is an example alert rendered with the mrj-alert component."
+        />
+      }
+    </div>
+
+    @if (alertDismissed()) {
+      <div class="row">
+        <span class="icon-name">Alert dismissed.</span>
+        <button mrjButton variant="ghost" size="sm" (click)="resetAlert()">Show again</button>
+      </div>
+    } @else {
+      <mrj-alert
+        variant="warning"
+        title="Dismissable alert"
+        description="Click the close button to hide this alert."
+        [dismissable]="true"
+        (dismiss)="dismissAlert()"
+      />
+    }
+
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-alert variant="success" title="Saved" description="Your changes were saved." /&gt;</code></pre>
+  </section>
+
+  <section class="panel">
+    <h2>Toast</h2>
+
+    <div class="row">
+      @for (value of toastVariants; track value) {
+        <button
+          mrjButton
+          [variant]="value === 'destructive' ? 'destructive' : 'secondary'"
+          size="sm"
+          (click)="showToast(value)"
+        >
+          Show {{ value }}
+        </button>
+      }
+      <button mrjButton variant="ghost" size="sm" (click)="clearToasts()">Clear all</button>
+    </div>
+
+    <mrj-toast
+      variant="info"
+      title="Static toast"
+      description="Use ToastService to show notifications dynamically."
+      [dismissable]="false"
+    />
+
+    <pre
+      class="snippet"
+    ><code>toastService.success('Saved', 'Your changes were saved.');</code></pre>
+  </section>
+
+  <section class="panel">
     <h2>Date Picker</h2>
 
     <div class="controls">
@@ -540,4 +602,6 @@
 
     <pre class="snippet"><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
   </section>
+
+  <mrj-toast-container />
 </main>

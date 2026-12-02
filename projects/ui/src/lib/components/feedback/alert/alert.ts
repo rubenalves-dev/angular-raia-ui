@@ -1,5 +1,6 @@
 import { Component, computed, contentChild, input, output, ViewEncapsulation } from '@angular/core';
 import { Icon } from '../../primitive/icon/icon';
+
 import { IconName } from '../../primitive/icon/icons';
 
 export type AlertVariant = 'success' | 'warning' | 'destructive' | 'info' | 'default';
@@ -28,10 +29,11 @@ export class AlertIcon {
 export class AlertTitle {}
 
 @Component({
-  imports: [AlertIcon, AlertTitle],
+  imports: [AlertIcon, AlertTitle, Icon],
   selector: 'mrj-alert',
   styleUrl: './alert.scss',
   templateUrl: './alert.html',
+  encapsulation: ViewEncapsulation.None,
   host: {
     '[class]': '`v-alert v-alert--${variant()}`',
     role: 'alert',
@@ -43,11 +45,11 @@ export class Alert {
   protected readonly titleRef = contentChild(AlertTitle);
   protected readonly descriptionRef = contentChild('');
 
-  protected readonly variant = input<AlertVariant>('default');
-  protected readonly title = input<string>();
-  protected readonly description = input<string>();
-  protected readonly icon = input<IconName | boolean>(true);
-  protected readonly dismissable = input(false);
+  readonly variant = input<AlertVariant>('default');
+  readonly title = input<string>();
+  readonly description = input<string>();
+  readonly icon = input<IconName | boolean>(true);
+  readonly dismissable = input(false);
 
   protected readonly dismiss = output();
 

@@ -2,6 +2,9 @@
  * Public API Surface of ui
  */
 
+export * from './lib/components/feedback/alert/alert';
+export * from './lib/components/feedback/toast/toast';
+export * from './lib/components/feedback/toast-container/toast-container';
 export * from './lib/components/form/checkbox/checkbox';
 export * from './lib/components/form/combobox/combobox';
 export * from './lib/components/form/date-picker/date-picker';
@@ -18,4 +21,5 @@ export * from './lib/components/primitive/divider/divider';
 export * from './lib/components/primitive/icon/icon';
 export * from './lib/components/primitive/icon/icons';
 export * from './lib/components/primitive/spinner/spinner';
+export * from './lib/services/toast/toast.service';
 export * from './lib/ui';

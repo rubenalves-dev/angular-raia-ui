@@ -1,0 +1,111 @@
+.v-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  background-color: var(--popover, var(--card));
+  color: var(--on-popover, var(--on-background));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.2));
+  pointer-events: auto;
+  font-family: var(--font-family, sans-serif);
+  transition:
+    transform var(--transition-fast, 0.15s ease),
+    opacity var(--transition-fast, 0.15s ease);
+
+  &--success {
+    border-left: 4px solid var(--success, #10b981);
+    .v-toast__icon {
+      color: var(--success, #10b981);
+    }
+  }
+
+  &--destructive {
+    border-left: 4px solid var(--destructive, #ef4444);
+    .v-toast__icon {
+      color: var(--destructive, #ef4444);
+    }
+  }
+
+  &--warning {
+    border-left: 4px solid var(--warning, #f59e0b);
+    .v-toast__icon {
+      color: var(--warning, #f59e0b);
+    }
+  }
+
+  &--info {
+    border-left: 4px solid var(--info, #3b82f6);
+    .v-toast__icon {
+      color: var(--info, #3b82f6);
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    padding-top: 2px;
+    flex-shrink: 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__title {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: var(--font-semibold, 600);
+    line-height: 1.4;
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__description {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.4;
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: var(--space-1, 4px);
+    line-height: 1;
+    border-radius: var(--radius-sm, 4px);
+    margin-top: -2px;
+    margin-right: -4px;
+    flex-shrink: 0;
+    transition:
+      color var(--transition-fast, 0.15s ease),
+      background-color var(--transition-fast, 0.15s ease);
+
+    &:hover {
+      color: var(--on-background);
+      background-color: var(--surface);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+    }
+  }
+}

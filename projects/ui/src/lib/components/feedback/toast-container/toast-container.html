@@ -1,0 +1,11 @@
+<div
+  class="v-toast-container"
+  [class]="`v-toast-container--${position()}`"
+  aria-live="polite"
+  role="region"
+  aria-label="Notifications"
+>
+  @for (toast of toastItems(); track toast.id) {
+  <mrj-toast [id]="toast.id" [item]="toast" (dismiss)="dismiss($event)" />
+  }
+</div>

@@ -13,7 +13,9 @@
       "style": "scss"
     },
     "@schematics/angular:service": {
-      "flat": false
+      "flat": false,
+      "addTypeToClassName": true,
+      "type": "service"
     },
     "@schematics/angular:directive": {
       "flat": false

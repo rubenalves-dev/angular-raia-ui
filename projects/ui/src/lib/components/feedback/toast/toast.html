@@ -1,0 +1,30 @@
+<div class="v-toast" [class]="`v-toast--${effectiveVariant() ?? 'default'}`">
+  <div class="v-toast__icon">
+    <ng-content select="mrj-toast-icon" />
+    @if (iconName !== undefined) {
+    <mrj-icon [name]="iconName()" size="sm" />
+    }
+  </div>
+
+  <div class="v-toast__content">
+    <div class="v-toast__title">
+      <ng-content select="mrj-toast-title" />
+      @if (effectiveTitle() !== undefined) { {{ effectiveTitle() }} }
+    </div>
+    <div class="v-toast__description">
+      <ng-content select="mrj-toast-description" />
+      @if (effectiveDescription() !== undefined) { {{ effectiveDescription() }} }
+    </div>
+  </div>
+
+  @if (effectiveDismissable()) {
+  <button
+    type="button"
+    class="v-toast__close"
+    aria-label="Dismiss notification"
+    (click)="onDismiss()"
+  >
+    <mrj-icon name="x" size="14" />
+  </button>
+  }
+</div>

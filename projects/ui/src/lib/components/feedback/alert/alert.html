@@ -1,16 +1,24 @@
 @if (hasIcon()) {
-<ng-content select="mrj-alert-icon" />
-@if (!iconRef() && resolvedIcon(); as icon) {
-<mrj-alert-icon [name]="icon" />
-} }
+  <ng-content select="mrj-alert-icon" />
+  @if (!iconRef() && resolvedIcon(); as icon) {
+    <mrj-alert-icon [name]="icon" />
+  }
+}
 
 <div class="v-alert__content">
   @if (hasTitle()) {
-  <ng-content select="mrj-alert-title" />
-  @if (!titleRef()) {
-  <mrj-alert-title>{{title()}}</mrj-alert-title>
-  } }
+    <ng-content select="mrj-alert-title" />
+    @if (!titleRef()) {
+      <mrj-alert-title>{{ title() }}</mrj-alert-title>
+    }
+  }
   <div class="v-alert__description">
-    <ng-content> {{description()}} </ng-content>
+    <ng-content> {{ description() }} </ng-content>
   </div>
 </div>
+
+@if (dismissable()) {
+  <button type="button" class="v-alert__close" aria-label="Dismiss alert" (click)="dismiss.emit()">
+    <mrj-icon name="x" size="sm" />
+  </button>
+}

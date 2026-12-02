@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import {
   disabled,
   email,
@@ -10,6 +10,8 @@ import {
   schema,
 } from '@angular/forms/signals';
 import {
+  Alert,
+  AlertVariant,
   Badge,
   BadgeVariant,
   Button,
@@ -36,6 +38,10 @@ import {
   Stack,
   Textarea,
   TextareaResize,
+  Toast,
+  ToastContainer,
+  ToastService,
+  ToastVariant,
   Toggle,
 } from 'ui';
 
@@ -71,6 +77,7 @@ const EMPTY_PROFILE: ProfileFormModel = {
 @Component({
   selector: 'app-root',
   imports: [
+    Alert,
     Badge,
     Button,
     Checkbox,
@@ -88,6 +95,8 @@ const EMPTY_PROFILE: ProfileFormModel = {
     Spinner,
     Stack,
     Textarea,
+    Toast,
+    ToastContainer,
     Toggle,
   ],
   styleUrl: './app.scss',
@@ -173,6 +182,44 @@ export class App {
 
   protected readonly spinnerVariants: readonly SpinnerVariant[] = ['blocks', 'bars', 'ring'];
   protected readonly spinnerSizes: readonly SpinnerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
+
+  protected readonly alertVariants: readonly AlertVariant[] = [
+    'default',
+    'info',
+    'success',
+    'warning',
+    'destructive',
+  ];
+  protected readonly alertDismissed = signal(false);
+
+  protected dismissAlert(): void {
+    this.alertDismissed.set(true);
+  }
+
+  protected resetAlert(): void {
+    this.alertDismissed.set(false);
+  }
+
+  private readonly toastService = inject(ToastService);
+  protected readonly toastVariants: readonly ToastVariant[] = [
+    'default',
+    'success',
+    'info',
+    'warning',
+    'destructive',
+  ];
+
+  protected showToast(variant: ToastVariant): void {
+    this.toastService.show({
+      title: `This is a ${variant} toast`,
+      description: 'Toasts are queued and dismissed automatically after four seconds.',
+      variant,
+    });
+  }
+
+  protected clearToasts(): void {
+    this.toastService.reset();
+  }
 
   protected readonly variants: readonly ButtonVariant[] = [
     'primary',

@@ -1,0 +1,50 @@
+.v-toast-container {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  z-index: 9999;
+  max-width: 380px;
+  width: 100%;
+  pointer-events: none;
+
+  &--bottom,
+  &--bottom-start,
+  &--bottom-end {
+    bottom: var(--space-6, 24px);
+  }
+
+  &--top,
+  &--top-start,
+  &--top-end {
+    top: var(--space-6, 24px);
+  }
+
+  &--bottom-start,
+  &--top-start {
+    left: var(--space-6, 24px);
+  }
+
+  &--bottom-end,
+  &--top-end {
+    right: var(--space-6, 24px);
+  }
+
+  &--bottom,
+  &--top {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &--left {
+    top: 50%;
+    left: var(--space-6, 24px);
+    transform: translateY(-50%);
+  }
+
+  &--right {
+    top: 50%;
+    right: var(--space-6, 24px);
+    transform: translateY(-50%);
+  }
+}
