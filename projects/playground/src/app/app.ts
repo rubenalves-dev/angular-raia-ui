@@ -1,5 +1,14 @@
 import { Component, computed, signal } from '@angular/core';
-import { disabled, form, FormField, required, schema } from '@angular/forms/signals';
+import {
+  disabled,
+  email,
+  form,
+  FormField,
+  FormRoot,
+  minLength,
+  required,
+  schema,
+} from '@angular/forms/signals';
 import {
   Badge,
   BadgeVariant,
@@ -11,6 +20,8 @@ import {
   ComboboxOption,
   DatePicker,
   Divider,
+  FormField as FormFieldComponent,
+  FormFieldError as FormFieldErrorComponent,
   Grid,
   Icon,
   IconName,
@@ -28,6 +39,35 @@ import {
   Toggle,
 } from 'ui';
 
+type ProfileRole = 'engineering' | 'design' | 'product' | 'marketing';
+type ProfilePlan = 'starter' | 'growth' | 'enterprise';
+
+interface ProfileFormModel {
+  fullName: string;
+  email: string;
+  role: ProfileRole | null;
+  teamSize: string | null;
+  startDate: string;
+  plan: ProfilePlan | null;
+  bio: string;
+  newsletter: boolean;
+  notifications: boolean;
+  terms: boolean;
+}
+
+const EMPTY_PROFILE: ProfileFormModel = {
+  fullName: '',
+  email: '',
+  role: null,
+  teamSize: null,
+  startDate: '',
+  plan: null,
+  bio: '',
+  newsletter: true,
+  notifications: false,
+  terms: false,
+};
+
 @Component({
   selector: 'app-root',
   imports: [
@@ -38,6 +78,9 @@ import {
     DatePicker,
     Divider,
     FormField,
+    FormFieldComponent,
+    FormFieldErrorComponent,
+    FormRoot,
     Grid,
     Icon,
     Input,
@@ -61,6 +104,72 @@ export class App {
   ];
 
   protected readonly iconNames = Object.keys(ICONS) as IconName[];
+
+  protected readonly roleOptions: RadioOption<ProfileRole>[] = [
+    { label: 'Engineering', value: 'engineering', description: 'Build and ship the product' },
+    { label: 'Design', value: 'design', description: 'Shape the experience' },
+    { label: 'Product', value: 'product', description: 'Find and prioritize what matters' },
+    { label: 'Marketing', value: 'marketing', description: 'Tell the story' },
+  ];
+
+  protected readonly planOptions: RadioOption<ProfilePlan>[] = [
+    { label: 'Starter', value: 'starter' },
+    { label: 'Growth', value: 'growth', description: 'Most popular' },
+    { label: 'Enterprise', value: 'enterprise' },
+  ];
+
+  protected readonly teamSizeOptions: ComboboxOption[] = [
+    { label: 'Just me', value: 'solo' },
+    { label: '2–10 people', value: 'small' },
+    { label: '11–50 people', value: 'medium' },
+    { label: '51–200 people', value: 'large' },
+    { label: '200+ people', value: 'enterprise' },
+  ];
+
+  protected readonly profileModel = signal<ProfileFormModel>({ ...EMPTY_PROFILE });
+  protected readonly submitting = signal(false);
+  protected readonly submitted = signal<ProfileFormModel | null>(null);
+  protected readonly submittedJson = computed(() =>
+    this.submitted() ? JSON.stringify(this.submitted(), null, 2) : '',
+  );
+
+  protected readonly profileForm = form(
+    this.profileModel,
+    schema((profile) => {
+      required(profile.fullName, { message: 'Please enter your full name.' });
+      minLength(profile.fullName, 2, { message: 'Name must be at least 2 characters.' });
+      required(profile.email, { message: 'Please enter your work email.' });
+      email(profile.email, { message: 'Enter a valid email address.' });
+      required(profile.role, { message: 'Pick the role that fits you best.' });
+      required(profile.teamSize, { message: 'Select your team size.' });
+      required(profile.startDate, { message: 'Choose a start date.' });
+      required(profile.plan, { message: 'Choose a plan.' });
+      minLength(profile.bio, 20, { message: 'Please write at least 20 characters.' });
+      required(profile.terms, { message: 'You must accept the terms to continue.' });
+    }),
+    {
+      submission: {
+        action: async (profile) => {
+          this.submitting.set(true);
+          try {
+            await new Promise((resolve) => setTimeout(resolve, 650));
+            this.submitted.set(structuredClone(profile().value()));
+            return undefined;
+          } finally {
+            this.submitting.set(false);
+          }
+        },
+        onInvalid: () => this.submitted.set(null),
+      },
+    },
+  );
+
+  protected resetProfileForm(): void {
+    const empty = { ...EMPTY_PROFILE };
+    this.profileModel.set(empty);
+    this.profileForm().reset(empty);
+    this.submitted.set(null);
+  }
 
   protected readonly spinnerVariants: readonly SpinnerVariant[] = ['blocks', 'bars', 'ring'];
   protected readonly spinnerSizes: readonly SpinnerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];

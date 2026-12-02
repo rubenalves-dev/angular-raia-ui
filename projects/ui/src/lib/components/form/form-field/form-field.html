@@ -1,0 +1,17 @@
+<div class="v-form-field__main">
+  @if (label()) {
+  <label [id]="labelId" [attr.for]="controlId()" class="v-form-field__label">
+    {{ label() }} @if (required()) {
+    <span class="v-form-field__required" aria-hidden="true">*</span>
+    }
+  </label>
+  }
+  <div class="v-form-field__control"><ng-content /></div>
+</div>
+
+<ng-content select="mrj-error" />
+@if (!customErrors().length && defaultError(); as message) {
+<p class="v-form-field__error" [id]="errorId" role="alert">{{ message }}</p>
+} @else if (hint() && !showError()) {
+<p class="v-form-field__hint" [id]="hintId">{{ hint() }}</p>
+}

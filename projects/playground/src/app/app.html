@@ -5,6 +5,102 @@
   </header>
 
   <section class="panel">
+    <h2>Complete Form</h2>
+    <p class="panel__lead">
+      Every form control wrapped in the new <code>mrj-form-field</code>, with signal forms
+      validation, hints and submit handling.
+    </p>
+
+    <form class="form-demo" [formRoot]="profileForm">
+      <div class="form-demo__grid">
+        <mrj-form-field label="Full name" hint="As it should appear on your profile.">
+          <input
+            mrjInput
+            [formField]="profileForm.fullName"
+            placeholder="Ada Lovelace"
+            autocomplete="name"
+          />
+        </mrj-form-field>
+
+        <mrj-form-field label="Work email">
+          <input
+            mrjInput
+            type="email"
+            [formField]="profileForm.email"
+            placeholder="ada@example.com"
+            autocomplete="email"
+          />
+        </mrj-form-field>
+      </div>
+
+      <mrj-form-field label="Your role">
+        <mrj-radio-group [options]="roleOptions" [formField]="profileForm.role" />
+      </mrj-form-field>
+
+      <div class="form-demo__grid">
+        <mrj-form-field label="Team size" hint="This helps us tailor your workspace.">
+          <mrj-combobox
+            [options]="teamSizeOptions"
+            [formField]="profileForm.teamSize"
+            placeholder="Pick a team size..."
+          />
+        </mrj-form-field>
+
+        <mrj-form-field label="Start date">
+          <mrj-date-picker [formField]="profileForm.startDate" />
+        </mrj-form-field>
+      </div>
+
+      <mrj-form-field label="Plan">
+        <mrj-radio-group
+          [options]="planOptions"
+          orientation="horizontal"
+          [formField]="profileForm.plan"
+        />
+      </mrj-form-field>
+
+      <mrj-form-field label="About you" hint="A couple of sentences is plenty.">
+        <textarea
+          mrjTextarea
+          [formField]="profileForm.bio"
+          [rows]="4"
+          [autoResize]="true"
+          placeholder="What are you building?"
+        ></textarea>
+        <mrj-error kind="minLength">Please write at least 20 characters.</mrj-error>
+      </mrj-form-field>
+
+      <div class="form-demo__checks">
+        <mrj-form-field label="Send me product updates" layout="inline">
+          <mrj-toggle [formField]="profileForm.newsletter" />
+        </mrj-form-field>
+
+        <mrj-form-field label="Email me about new features" layout="inline">
+          <mrj-checkbox [formField]="profileForm.notifications" />
+        </mrj-form-field>
+
+        <mrj-form-field label="I accept the terms of service" layout="inline">
+          <mrj-checkbox [formField]="profileForm.terms" />
+        </mrj-form-field>
+      </div>
+
+      <div class="form-demo__actions">
+        <button mrjButton type="submit" [loading]="submitting()">Create account</button>
+        <button mrjButton type="button" variant="ghost" (click)="resetProfileForm()">Reset</button>
+      </div>
+
+      @if (submitted(); as value) {
+        <div class="form-demo__success" role="status">
+          <mrj-icon name="check" size="sm" />
+          <span>Thanks, {{ value.fullName }}! Your form was submitted successfully.</span>
+        </div>
+
+        <pre class="snippet"><code>{{ submittedJson() }}</code></pre>
+      }
+    </form>
+  </section>
+
+  <section class="panel">
     <h2>Button</h2>
 
     <div class="controls">
@@ -243,11 +339,7 @@
 
     <div class="controls">
       <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="toggleDisabled()"
-          (change)="setToggleDisabled($event)"
-        />
+        <input type="checkbox" [checked]="toggleDisabled()" (change)="setToggleDisabled($event)" />
         Disabled
       </label>
 
@@ -446,8 +538,6 @@
       <span class="icon-name">{{ inputModel().bio || 'Empty' }}</span>
     </div>
 
-    <pre
-      class="snippet"
-    ><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
+    <pre class="snippet"><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
   </section>
 </main>

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ViewEncapsulation } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 
 @Component({
@@ -6,6 +6,7 @@ import { FormField } from '@angular/forms/signals';
   selector: 'input[mrjInput]',
   styleUrl: './input.scss',
   templateUrl: './input.html',
+  encapsulation: ViewEncapsulation.None,
   host: {
     class: 'v-input',
     '[class.v-input--invalid]': 'state()?.invalid()',
