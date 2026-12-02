@@ -1,0 +1,28 @@
+@for (option of options(); track option.value; let i = $index) {
+<div
+  class="v-radio-group__item"
+  [class.v-radio-group__item--checked]="option.value === value()"
+  [class.v-radio-group__item--disabled]="disabled() || option.disabled"
+  (click)="selectOption(option, i)"
+>
+  <button
+    #item
+    type="button"
+    role="radio"
+    class="v-radio-group__control"
+    [attr.aria-checked]="option.value === value() ? 'true' : 'false'"
+    [disabled]="disabled() || option.disabled"
+    [tabindex]="i === activeIndex() && !disabled() ? 0 : -1"
+    (keydown)="onKeydown($event, i)"
+  >
+    <span class="v-radio-group__dot"></span>
+  </button>
+
+  <div class="v-radio-group__content">
+    <span class="v-radio-group__label">{{ option.label }}</span>
+    @if (option.description) {
+    <span class="v-radio-group__description">{{ option.description }}</span>
+    }
+  </div>
+</div>
+}

@@ -5,6 +5,7 @@
 export * from './lib/components/form/checkbox/checkbox';
 export * from './lib/components/form/combobox/combobox';
 export * from './lib/components/form/date-picker/date-picker';
+export * from './lib/components/form/radio-group/radio-group';
 export * from './lib/components/form/toggle/toggle';
 export * from './lib/components/layout/grid/grid';
 export * from './lib/components/layout/stack/stack';

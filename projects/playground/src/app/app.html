@@ -313,4 +313,49 @@
 
     <pre class="snippet"><code>&lt;mrj-checkbox [(checked)]="checked" /&gt;</code></pre>
   </section>
+
+  <section class="panel">
+    <h2>Radio Group</h2>
+
+    <div class="controls">
+      <label>
+        Orientation
+        <select [value]="radioOrientation()" (change)="setRadioOrientation($event)">
+          <option value="vertical">vertical</option>
+          <option value="horizontal">horizontal</option>
+        </select>
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="radioDisabled()" (change)="setRadioDisabled($event)" />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="radioInvalid()" (change)="setRadioInvalid($event)" />
+        Invalid
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="radioRequired()" (change)="setRadioRequired($event)" />
+        Required
+      </label>
+    </div>
+
+    <div class="row">
+      <mrj-radio-group
+        [options]="radioOptions"
+        [(value)]="radioValue"
+        [orientation]="radioOrientation()"
+        [disabled]="radioDisabled()"
+        [invalid]="radioInvalid()"
+        [required]="radioRequired()"
+      />
+      <span class="icon-name">{{ radioValue() || 'No option selected' }}</span>
+    </div>
+
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-radio-group [options]="options" [(value)]="value" /&gt;</code></pre>
+  </section>
 </main>

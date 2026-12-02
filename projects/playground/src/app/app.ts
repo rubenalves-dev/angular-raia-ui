@@ -14,6 +14,9 @@ import {
   Icon,
   ICONS,
   IconName,
+  RadioGroup,
+  RadioGroupOrientation,
+  RadioOption,
   Spinner,
   SpinnerSize,
   SpinnerVariant,
@@ -32,6 +35,7 @@ import {
     Divider,
     Grid,
     Icon,
+    RadioGroup,
     Spinner,
     Stack,
     Toggle,
@@ -89,6 +93,18 @@ export class App {
   protected readonly checkboxDisabled = signal(false);
   protected readonly checkboxInvalid = signal(false);
   protected readonly checkboxRequired = signal(false);
+
+  protected readonly radioOptions: RadioOption<string>[] = [
+    { label: 'Small', value: 'sm' },
+    { label: 'Medium', value: 'md', description: 'Recommended' },
+    { label: 'Large', value: 'lg' },
+    { label: 'Extra large', value: 'xl', disabled: true },
+  ];
+  protected readonly radioValue = signal<string | null>(null);
+  protected readonly radioDisabled = signal(false);
+  protected readonly radioInvalid = signal(false);
+  protected readonly radioRequired = signal(false);
+  protected readonly radioOrientation = signal<RadioGroupOrientation>('vertical');
 
   protected readonly variant = signal<ButtonVariant>('primary');
   protected readonly size = signal<ButtonSize>('md');
@@ -181,5 +197,23 @@ export class App {
 
   protected setCheckboxRequired(event: Event) {
     this.checkboxRequired.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setRadioDisabled(event: Event) {
+    this.radioDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setRadioInvalid(event: Event) {
+    this.radioInvalid.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setRadioRequired(event: Event) {
+    this.radioRequired.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setRadioOrientation(event: Event) {
+    this.radioOrientation.set(
+      (event.target as HTMLSelectElement).value as RadioGroupOrientation,
+    );
   }
 }
