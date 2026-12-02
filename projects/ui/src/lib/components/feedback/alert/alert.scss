@@ -1,0 +1,112 @@
+.v-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--on-card, var(--on-background));
+  font-family: var(--font-family, sans-serif);
+  transition:
+    background-color var(--transition-fast, 0.15s ease),
+    border-color var(--transition-fast, 0.15s ease);
+
+  &--success {
+    border-color: var(--success);
+    background-color: color-mix(in srgb, var(--success) 8%, var(--card));
+    .v-alert__icon {
+      color: var(--success);
+    }
+  }
+
+  &--warning {
+    border-color: var(--warning);
+    background-color: color-mix(in srgb, var(--warning) 8%, var(--card));
+    .v-alert__icon {
+      color: var(--warning);
+    }
+  }
+
+  &--destructive {
+    border-color: var(--destructive);
+    background-color: color-mix(in srgb, var(--destructive) 8%, var(--card));
+    .v-alert__icon {
+      color: var(--destructive);
+    }
+  }
+
+  &--info {
+    border-color: var(--info);
+    background-color: color-mix(in srgb, var(--info) 8%, var(--card));
+    .v-alert__icon {
+      color: var(--info);
+    }
+  }
+
+  &--default {
+    border-color: var(--border);
+    background-color: var(--surface);
+    .v-alert__icon {
+      color: var(--muted);
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: var(--font-semibold, 600);
+    line-height: 1.4;
+  }
+
+  &__description {
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--on-surface);
+    margin-top: 2px;
+    line-height: 1.5;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: var(--space-1, 4px);
+    line-height: 1;
+    border-radius: var(--radius-sm, 4px);
+    margin-top: -2px;
+    margin-right: -4px;
+    flex-shrink: 0;
+    transition:
+      color var(--transition-fast, 0.15s ease),
+      background-color var(--transition-fast, 0.15s ease);
+
+    &:hover {
+      color: var(--on-background);
+      background-color: var(--surface);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@if (hasIcon()) {
+<ng-content select="mrj-alert-icon" />
+@if (!iconRef() && resolvedIcon(); as icon) {
+<mrj-alert-icon [name]="icon" />
+} }
+
+<div class="v-alert__content">
+  @if (hasTitle()) {
+  <ng-content select="mrj-alert-title" />
+  @if (!titleRef()) {
+  <mrj-alert-title>{{title()}}</mrj-alert-title>
+  } }
+  <div class="v-alert__description">
+    <ng-content> {{description()}} </ng-content>
+  </div>
+</div>
