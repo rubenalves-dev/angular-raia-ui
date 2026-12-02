@@ -57,8 +57,8 @@ export class DatePicker implements FormValueControl<string>, AfterViewInit {
 
   readonly WEEK_DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
-  // interface
-  readonly value = model.required<string>();
+  // form value control
+  readonly value = model<string>('');
   readonly disabled = input(false);
   readonly invalid = input(false);
   readonly required = input(false);

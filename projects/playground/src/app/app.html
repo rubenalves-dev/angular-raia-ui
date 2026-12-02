@@ -12,7 +12,7 @@
         Variant
         <select [value]="variant()" (change)="setVariant($event)">
           @for (value of variants; track value) {
-          <option [value]="value">{{ value }}</option>
+            <option [value]="value">{{ value }}</option>
           }
         </select>
       </label>
@@ -21,7 +21,7 @@
         Size
         <select [value]="size()" (change)="setSize($event)">
           @for (value of sizes; track value) {
-          <option [value]="value">{{ value }}</option>
+            <option [value]="value">{{ value }}</option>
           }
         </select>
       </label>
@@ -44,25 +44,25 @@
 
     <div class="preview">
       @if (asLink()) {
-      <a
-        href="/"
-        mrjButton
-        [variant]="variant()"
-        [size]="size()"
-        [loading]="loading()"
-        [disabled]="disabled()"
-        >Button</a
-      >
+        <a
+          href="/"
+          mrjButton
+          [variant]="variant()"
+          [size]="size()"
+          [loading]="loading()"
+          [disabled]="disabled()"
+          >Button</a
+        >
       } @else {
-      <button
-        mrjButton
-        [variant]="variant()"
-        [size]="size()"
-        [loading]="loading()"
-        [disabled]="disabled()"
-      >
-        Button
-      </button>
+        <button
+          mrjButton
+          [variant]="variant()"
+          [size]="size()"
+          [loading]="loading()"
+          [disabled]="disabled()"
+        >
+          Button
+        </button>
       }
     </div>
 
@@ -73,7 +73,7 @@
     <h2>Variants</h2>
     <div class="row">
       @for (value of variants; track value) {
-      <button mrjButton [variant]="value">{{ value }}</button>
+        <button mrjButton [variant]="value">{{ value }}</button>
       }
     </div>
   </section>
@@ -82,7 +82,7 @@
     <h2>Sizes</h2>
     <div class="row">
       @for (value of sizes; track value) {
-      <button mrjButton variant="primary" [size]="value">{{ value }}</button>
+        <button mrjButton variant="primary" [size]="value">{{ value }}</button>
       }
     </div>
   </section>
@@ -101,7 +101,7 @@
 
     <div class="row">
       @for (value of badgeVariants; track value) {
-      <mrj-badge [variant]="value">{{ value }}</mrj-badge>
+        <mrj-badge [variant]="value">{{ value }}</mrj-badge>
       }
     </div>
 
@@ -134,10 +134,10 @@
 
     <div mrjGrid [cols]="8" minColWidth="5rem" [gap]="3">
       @for (value of iconNames; track value) {
-      <div mrjStack direction="column" align="center" [gap]="1">
-        <mrj-icon [name]="value" size="lg" [label]="value" />
-        <span class="icon-name">{{ value }}</span>
-      </div>
+        <div mrjStack direction="column" align="center" [gap]="1">
+          <mrj-icon [name]="value" size="lg" [label]="value" />
+          <span class="icon-name">{{ value }}</span>
+        </div>
       }
     </div>
 
@@ -151,13 +151,13 @@
 
     <div class="row">
       @for (value of spinnerVariants; track value) {
-      <mrj-spinner [variant]="value" [label]="value" />
+        <mrj-spinner [variant]="value" [label]="value" />
       }
     </div>
 
     <div class="row">
       @for (value of spinnerSizes; track value) {
-      <mrj-spinner variant="ring" [size]="value" [label]="value.toString()" />
+        <mrj-spinner variant="ring" [size]="value" [label]="value.toString()" />
       }
     </div>
 
@@ -197,8 +197,44 @@
       <span class="icon-name">{{ dateValue() || 'No date selected' }}</span>
     </div>
 
+    <pre class="snippet"><code>&lt;mrj-date-picker [(value)]="date" /&gt;</code></pre>
+  </section>
+
+  <section class="panel">
+    <h2>Combobox</h2>
+
+    <div class="controls">
+      <label class="controls__check">
+        <input type="checkbox" [checked]="comboDisabled()" (change)="setComboDisabled($event)" />
+        Disabled
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="comboInvalid()" (change)="setComboInvalid($event)" />
+        Invalid
+      </label>
+
+      <label class="controls__check">
+        <input type="checkbox" [checked]="comboClearable()" (change)="setComboClearable($event)" />
+        Clearable
+      </label>
+    </div>
+
+    <div class="row">
+      <mrj-combobox
+        [options]="comboOptions"
+        [value]="comboValue()"
+        (valueChange)="setComboValue($event)"
+        [disabled]="comboDisabled()"
+        [invalid]="comboInvalid()"
+        [clearable]="comboClearable()"
+        placeholder="Pick a fruit..."
+      />
+      <span class="icon-name">{{ comboValue() || 'No option selected' }}</span>
+    </div>
+
     <pre
       class="snippet"
-    ><code>&lt;mrj-date-picker [(value)]="date" /&gt;</code></pre>
+    ><code>&lt;mrj-combobox [options]="options" [(value)]="value" /&gt;</code></pre>
   </section>
 </main>

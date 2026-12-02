@@ -1,0 +1,76 @@
+<div
+  class="v-combobox"
+  [class.v-combobox--open]="disclosure.isOpen()"
+  [class.v-combobox--disabled]="disabled()"
+  [class.v-combobox--invalid]="invalid()"
+>
+  <div #controlRef class="v-combobox__control">
+    <input
+      #input
+      type="text"
+      role="combobox"
+      class="v-combobox__input"
+      autocomplete="off"
+      [value]="displayValue()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [attr.aria-expanded]="disclosure.isOpen() ? 'true' : null"
+      [attr.aria-controls]="listboxId"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-required]="required() ? 'true' : null"
+      [attr.aria-activedescendant]="highlightedIndex() >= 0 ? optionId(highlightedIndex()) : null"
+      (focus)="disclosure.open()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+
+    @if (clearable() && value() !== null && !disabled() && !readonly()) {
+      <button
+        type="button"
+        class="v-combobox__clear"
+        aria-label="Clear selection"
+        tabindex="-1"
+        (click)="clearSelection()"
+      >
+        <mrj-icon name="x" size="xs" />
+      </button>
+    }
+
+    <button
+      type="button"
+      class="v-combobox__trigger"
+      tabindex="-1"
+      aria-label="Toggle options"
+      [disabled]="disabled()"
+      (click)="disclosure.isOpen() ? disclosure.close() : inputRef().nativeElement.focus()"
+    >
+      <mrj-icon name="chevron-down" size="xs" />
+    </button>
+  </div>
+
+  @if (disclosure.isOpen()) {
+    <div class="v-combobox__popover" #dropdownRef [style]="position.styles()">
+      <ul [id]="listboxId" role="listbox" class="v-combobox__listbox">
+        @for (option of filteredOptions(); track option.value; let i = $index) {
+          <li
+            [id]="optionId(i)"
+            role="option"
+            class="v-combobox__option"
+            [class.v-combobox__option--highlighted]="i === highlightedIndex()"
+            [class.v-combobox__option--selected]="option.value === value()"
+            [class.v-combobox__option--disabled]="option.disabled"
+            [attr.aria-selected]="option.value === value() ? 'true' : null"
+            [attr.aria-disabled]="option.disabled ? 'true' : null"
+            (mouseenter)="!option.disabled && highlightedIndex.set(i)"
+            (mousedown)="$event.preventDefault(); selectOption(option)"
+          >
+            {{ option.label }}
+          </li>
+        } @empty {
+          <li class="v-combobox__empty">No results found</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

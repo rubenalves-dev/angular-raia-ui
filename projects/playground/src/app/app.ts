@@ -5,6 +5,8 @@ import {
   Button,
   ButtonSize,
   ButtonVariant,
+  Combobox,
+  ComboboxOption,
   DatePicker,
   Divider,
   Grid,
@@ -19,7 +21,7 @@ import {
 
 @Component({
   selector: 'app-root',
-  imports: [Badge, Button, DatePicker, Divider, Grid, Icon, Spinner, Stack],
+  imports: [Badge, Button, Combobox, DatePicker, Divider, Grid, Icon, Spinner, Stack],
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
@@ -52,6 +54,18 @@ export class App {
   protected readonly dateDisabled = signal(false);
   protected readonly dateInvalid = signal(false);
   protected readonly dateRequired = signal(false);
+
+  protected readonly comboOptions: ComboboxOption[] = [
+    { label: 'Apple', value: 'apple' },
+    { label: 'Banana', value: 'banana' },
+    { label: 'Cherry', value: 'cherry' },
+    { label: 'Grape', value: 'grape', disabled: true },
+    { label: 'Orange', value: 'orange' },
+  ];
+  protected readonly comboValue = signal<string | null>(null);
+  protected readonly comboDisabled = signal(false);
+  protected readonly comboInvalid = signal(false);
+  protected readonly comboClearable = signal(true);
 
   protected readonly variant = signal<ButtonVariant>('primary');
   protected readonly size = signal<ButtonSize>('md');
@@ -108,5 +122,21 @@ export class App {
 
   protected setDateRequired(event: Event) {
     this.dateRequired.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setComboValue(value: string | null) {
+    this.comboValue.set(value);
+  }
+
+  protected setComboDisabled(event: Event) {
+    this.comboDisabled.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setComboInvalid(event: Event) {
+    this.comboInvalid.set((event.target as HTMLInputElement).checked);
+  }
+
+  protected setComboClearable(event: Event) {
+    this.comboClearable.set((event.target as HTMLInputElement).checked);
   }
 }
