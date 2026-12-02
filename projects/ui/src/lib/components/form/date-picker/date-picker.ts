@@ -4,9 +4,9 @@ import {
   computed,
   effect,
   ElementRef,
+  inject,
   input,
   model,
-  OnDestroy,
   output,
   signal,
   viewChild,
@@ -34,9 +34,9 @@ export interface CalendarDay {
   styleUrl: './date-picker.scss',
   templateUrl: './date-picker.html',
 })
-export class DatePicker implements FormValueControl<string>, AfterViewInit, OnDestroy {
+export class DatePicker implements FormValueControl<string>, AfterViewInit {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly inputEl = viewChild.required<ElementRef<HTMLInputElement>>('inputEl');
-  private readonly pickerEl = viewChild.required<ElementRef<HTMLElement>>('pickerEl');
   private readonly controlEl = viewChild<ElementRef<HTMLElement>>('controlEl');
   private readonly dropdownEl = viewChild<ElementRef<HTMLElement>>('dropdownEl');
 
@@ -88,7 +88,6 @@ export class DatePicker implements FormValueControl<string>, AfterViewInit, OnDe
     placement: 'bottom-start',
     open: () => this.disclosure.isOpen(),
   });
-  private outside?: ReturnType<typeof createClickOutside>;
 
   readonly viewDate = signal(new Date());
   readonly inputDisplay = signal('');
@@ -170,6 +169,14 @@ export class DatePicker implements FormValueControl<string>, AfterViewInit, OnDe
   });
 
   constructor() {
+    createClickOutside(
+      () => this.host.nativeElement,
+      () => this.disclosure.close(),
+      {
+        enabled: () => this.disclosure.isOpen(),
+      },
+    );
+
     effect(() => {
       this.position.setFloating(this.dropdownEl()?.nativeElement);
     });
@@ -289,12 +296,7 @@ export class DatePicker implements FormValueControl<string>, AfterViewInit, OnDe
   }
 
   // lyfecycle
-  ngOnDestroy(): void {
-    this.outside?.();
-  }
-
   ngAfterViewInit(): void {
     this.position.setAnchor(this.controlEl()?.nativeElement);
-    this.outside = createClickOutside(this.pickerEl().nativeElement, () => this.disclosure.close());
   }
 }
