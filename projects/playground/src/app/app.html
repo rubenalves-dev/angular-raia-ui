@@ -325,6 +325,46 @@
   </section>
 
   <section class="panel">
+    <h2>Dialog</h2>
+
+    <div class="controls">
+      <label>
+        Size
+        <select [value]="dialogSize()" (change)="setDialogSize($event)">
+          @for (value of dialogSizes; track value) {
+            <option [value]="value">{{ value }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <button mrjButton (click)="dialog.open()">Open dialog</button>
+      <span class="icon-name">{{ dialogOpen() ? 'Open' : 'Closed' }}</span>
+    </div>
+
+    <mrj-dialog
+      #dialog
+      [size]="dialogSize()"
+      title="Delete project"
+      description="This action cannot be undone."
+      (open)="onDialogOpen()"
+      (close)="onDialogClose()"
+    >
+      <p>Are you sure you want to delete this project? All data will be permanently removed.</p>
+
+      <footer>
+        <button mrjButton variant="ghost" (click)="dialog.close()">Cancel</button>
+        <button mrjButton variant="destructive" (click)="dialog.close()">Delete</button>
+      </footer>
+    </mrj-dialog>
+
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-dialog #dialog title="Delete project"&gt;...&lt;/mrj-dialog&gt;</code></pre>
+  </section>
+
+  <section class="panel">
     <h2>Date Picker</h2>
 
     <div class="controls">

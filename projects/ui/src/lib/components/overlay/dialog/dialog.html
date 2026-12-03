@@ -1,0 +1,34 @@
+<dialog
+  #dialog
+  [class]="`v-dialog v-dialog--${size()}`"
+  [attr.role]="role()"
+  (click)="onBackdropClick($event)"
+  (cancel)="onCancel($event)"
+  (close)="onClose()"
+>
+  <div class="v-dialog__header">
+    @if (title() || description()) {
+      <div class="v-dialog__header-text">
+        @if (title()) {
+          <h2 class="v-dialog__title">{{ title() }}</h2>
+        }
+        @if (description()) {
+          <p class="v-dialog__description">{{ description() }}</p>
+        }
+      </div>
+    }
+    @if (showCloseButton()) {
+      <button type="button" class="v-dialog__close" aria-label="Close dialog" (click)="close()">
+        <mrj-icon name="x" size="xs" />
+      </button>
+    }
+  </div>
+
+  <div class="v-dialog__body">
+    <ng-content />
+  </div>
+
+  <div class="v-dialog__footer">
+    <ng-content select="footer" />
+  </div>
+</dialog>

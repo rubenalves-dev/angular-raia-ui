@@ -14,6 +14,7 @@ export * from './lib/components/form/radio-group/radio-group';
 export * from './lib/components/form/textarea/textarea';
 export * from './lib/components/form/toggle/toggle';
 export * from './lib/components/layout/grid/grid';
+export * from './lib/components/overlay/dialog/dialog';
 export * from './lib/components/layout/stack/stack';
 export * from './lib/components/primitive/badge/badge';
 export * from './lib/components/primitive/button/button';

@@ -21,6 +21,8 @@ import {
   Combobox,
   ComboboxOption,
   DatePicker,
+  Dialog,
+  DialogSize,
   Divider,
   FormField as FormFieldComponent,
   FormFieldError as FormFieldErrorComponent,
@@ -83,6 +85,7 @@ const EMPTY_PROFILE: ProfileFormModel = {
     Checkbox,
     Combobox,
     DatePicker,
+    Dialog,
     Divider,
     FormField,
     FormFieldComponent,
@@ -219,6 +222,22 @@ export class App {
 
   protected clearToasts(): void {
     this.toastService.reset();
+  }
+
+  protected readonly dialogSizes: readonly DialogSize[] = ['sm', 'md', 'lg', 'xl', 'full'];
+  protected readonly dialogSize = signal<DialogSize>('md');
+  protected readonly dialogOpen = signal(false);
+
+  protected setDialogSize(event: Event): void {
+    this.dialogSize.set((event.target as HTMLSelectElement).value as DialogSize);
+  }
+
+  protected onDialogOpen(): void {
+    this.dialogOpen.set(true);
+  }
+
+  protected onDialogClose(): void {
+    this.dialogOpen.set(false);
   }
 
   protected readonly variants: readonly ButtonVariant[] = [
