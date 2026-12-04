@@ -15,7 +15,7 @@
 
     box-shadow: var(--shadow-sm);
     opacity: 0;
-    transition: opacity 150ms ease;
+    // transition: opacity 100ms ease-out;
     max-width: 16rem;
     word-wrap: break-word;
 }
