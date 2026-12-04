@@ -45,6 +45,8 @@ import {
   ToastService,
   ToastVariant,
   Toggle,
+  Tooltip,
+  TooltipContextService,
 } from 'ui';
 
 type ProfileRole = 'engineering' | 'design' | 'product' | 'marketing';
@@ -77,6 +79,24 @@ const EMPTY_PROFILE: ProfileFormModel = {
 };
 
 @Component({
+  selector: 'app-tooltip-context-demo',
+  imports: [Button, Stack, Tooltip],
+  providers: [TooltipContextService],
+  template: `
+    <div mrjStack direction="row" [gap]="3">
+      <button mrjButton variant="secondary" mrjTooltip="Shared context tooltip">
+        Hover me first
+      </button>
+      <button mrjButton variant="outline" mrjTooltip="Nearby tooltip opens faster">
+        Then me
+      </button>
+      <button mrjButton variant="ghost" mrjTooltip="Still in the same context">And me</button>
+    </div>
+  `,
+})
+export class TooltipContextDemo {}
+
+@Component({
   selector: 'app-root',
   imports: [
     Alert,
@@ -101,6 +121,8 @@ const EMPTY_PROFILE: ProfileFormModel = {
     Toast,
     ToastContainer,
     Toggle,
+    Tooltip,
+    TooltipContextDemo,
   ],
   styleUrl: './app.scss',
   templateUrl: './app.html',

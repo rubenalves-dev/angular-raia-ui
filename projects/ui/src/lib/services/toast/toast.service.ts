@@ -15,7 +15,10 @@ export interface ToastItem extends Required<Omit<ToastOptions, 'description'>> {
   description?: string;
 }
 
-export interface ToastItemOptions extends Omit<ToastOptions, 'title' | 'variant' | 'description'> {}
+export interface ToastItemOverrides extends Omit<
+  ToastOptions,
+  'title' | 'variant' | 'description'
+> {}
 
 @Service()
 export class ToastService {
@@ -56,16 +59,16 @@ export class ToastService {
     this._items.update((items) => items.filter((item) => item.id !== id));
   }
 
-  success(title: string, description?: string, options: ToastItemOptions = {}): string {
+  success(title: string, description?: string, options: ToastItemOverrides = {}): string {
     return this.show({ title, description, variant: 'success', ...options });
   }
-  error(title: string, description?: string, options: ToastItemOptions = {}): string {
+  error(title: string, description?: string, options: ToastItemOverrides = {}): string {
     return this.show({ title, description, variant: 'destructive', ...options });
   }
-  info(title: string, description?: string, options: ToastItemOptions = {}): string {
+  info(title: string, description?: string, options: ToastItemOverrides = {}): string {
     return this.show({ title, description, variant: 'info', ...options });
   }
-  warning(title: string, description?: string, options: ToastItemOptions = {}): string {
+  warning(title: string, description?: string, options: ToastItemOverrides = {}): string {
     return this.show({ title, description, variant: 'warning', ...options });
   }
 

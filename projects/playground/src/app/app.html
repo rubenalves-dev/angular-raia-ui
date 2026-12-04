@@ -643,5 +643,29 @@
     <pre class="snippet"><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
   </section>
 
+  <section class="panel">
+    <h2>Tooltip</h2>
+    <p class="panel__lead">
+      Standalone tooltips each wait for their own delay. The grouped demo provides a
+      <code>TooltipContextService</code>, so once one tooltip is active its neighbours open faster.
+    </p>
+
+    <div class="row">
+      <button mrjButton variant="secondary" mrjTooltip="Independent tooltip">Independent</button>
+      <button mrjButton variant="outline" mrjTooltip="Slower tooltip" [tooltipDelay]="1000">
+        Slow delay
+      </button>
+      <button mrjButton variant="ghost" mrjTooltip="Another independent tooltip">Independent</button>
+    </div>
+
+    <mrj-divider>Shared context</mrj-divider>
+
+    <app-tooltip-context-demo />
+
+    <pre
+      class="snippet"
+    ><code>&lt;button mrjButton mrjTooltip="Save changes"&gt;Save&lt;/button&gt;</code></pre>
+  </section>
+
   <mrj-toast-container />
 </main>

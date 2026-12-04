@@ -1,0 +1,25 @@
+.v-tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    padding: var(--space-1) var(--space-2);
+
+    font-family: var(--font-family);
+    font-size: var(--text-xs);
+    font-weight: var(--font-normal, 400);
+
+    color: var(--on-popover, var(--on-background));
+    background-color: var(--popover, var(--background));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    transition: opacity 150ms ease;
+    max-width: 16rem;
+    word-wrap: break-word;
+}
+
+.v-tooltip--visible {
+    opacity: 1;
+}
