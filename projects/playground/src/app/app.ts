@@ -53,6 +53,7 @@ import {
   Tooltip,
   TooltipContextService,
 } from 'ui';
+import { TableDemo } from './table-demo/table-demo';
 
 type ProfileRole = 'engineering' | 'design' | 'product' | 'marketing';
 type ProfilePlan = 'starter' | 'growth' | 'enterprise';
@@ -125,6 +126,7 @@ export class TooltipContextDemo {}
     RadioGroup,
     Spinner,
     Stack,
+    TableDemo,
     Textarea,
     Toast,
     ToastContainer,

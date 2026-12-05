@@ -1,0 +1,104 @@
+.v-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    isolation: isolate;
+
+    font-family: var(--font-family);
+    color: var(--on-card, var(--on-surface));
+    background-color: var(--card, var(--surface));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.v-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+
+    &__head {
+        --head-bg: var(--surface);
+
+        background-color: var(--head-bg);
+        color: var(--on-surface);
+    }
+
+    &__head-cell {
+        padding: var(--space-3) var(--space-4);
+        font-size: var(--text-xs);
+        font-weight: var(--font-semibold);
+        line-height: 1.4;
+        letter-spacing: 0.02em;
+        text-align: start;
+        vertical-align: middle;
+        white-space: nowrap;
+
+        border-bottom: 1px solid var(--border);
+
+        &--sticky-start,
+        &--sticky-end {
+            position: sticky;
+            z-index: 3;
+            background-color: var(--head-bg);
+        }
+
+        &--sticky-start {
+            inset-inline-start: 0;
+            box-shadow: inset -1px 0 0 var(--border);
+        }
+
+        &--sticky-end {
+            inset-inline-end: 0;
+            box-shadow: inset 1px 0 0 var(--border);
+        }
+    }
+
+    &__row {
+        --row-bg: var(--card, var(--surface));
+
+        background-color: var(--row-bg);
+        transition: background-color var(--transition-fast);
+
+        &:hover,
+        &:focus-within {
+            --row-bg: var(--surface);
+        }
+
+        &:last-child {
+            .v-table__col {
+                border-bottom: none;
+            }
+        }
+    }
+
+    &__col {
+        padding: var(--space-3) var(--space-4);
+        text-align: start;
+        vertical-align: middle;
+        line-height: 1.5;
+
+        border-bottom: 1px solid var(--border);
+        transition: background-color var(--transition-fast);
+
+        &--sticky-start,
+        &--sticky-end {
+            position: sticky;
+            z-index: 1;
+            background-color: var(--row-bg);
+        }
+
+        &--sticky-start {
+            inset-inline-start: 0;
+            box-shadow: inset -1px 0 0 var(--border);
+        }
+
+        &--sticky-end {
+            inset-inline-end: 0;
+            box-shadow: inset 1px 0 0 var(--border);
+        }
+    }
+}

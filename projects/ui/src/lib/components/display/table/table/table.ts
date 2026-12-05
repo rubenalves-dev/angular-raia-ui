@@ -1,10 +1,10 @@
-import { NgComponentOutlet, TitleCasePipe } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TableCellHost } from '../table-cell-host/table-cell-host';
 import { ColumnDef } from '../types/column-def';
 
 @Component({
-    imports: [NgComponentOutlet, TitleCasePipe, TableCellHost],
+    imports: [TitleCasePipe, TableCellHost],
     selector: 'mrj-table',
     styleUrl: './table.scss',
     templateUrl: './table.html',
