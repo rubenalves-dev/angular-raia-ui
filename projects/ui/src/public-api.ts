@@ -2,6 +2,9 @@
  * Public API Surface of ui
  */
 
+export * from './lib/components/display/card/card/card';
+export * from './lib/components/display/card/card-footer/card-footer';
+export * from './lib/components/display/card/card-header/card-header';
 export * from './lib/components/feedback/alert/alert';
 export * from './lib/components/feedback/toast/toast';
 export * from './lib/components/feedback/toast-container/toast-container';

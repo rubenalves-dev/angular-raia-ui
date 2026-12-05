@@ -1,0 +1,9 @@
+<header class="v-card__header">
+    <div class="v-card__headings">
+        @if (title(); as title) {
+        <h3 class="v-card__title">{{title}}</h3>
+        } @if (description(); as description) {
+        <p class="v-card__description">{{description}}</p>
+        }
+    </div>
+</header>

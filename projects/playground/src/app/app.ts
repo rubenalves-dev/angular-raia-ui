@@ -17,6 +17,11 @@ import {
   Button,
   ButtonSize,
   ButtonVariant,
+  Card,
+  CardFooter,
+  CardHeader,
+  CardPadding,
+  CardVariant,
   Checkbox,
   Combobox,
   ComboboxOption,
@@ -102,6 +107,9 @@ export class TooltipContextDemo {}
     Alert,
     Badge,
     Button,
+    Card,
+    CardFooter,
+    CardHeader,
     Checkbox,
     Combobox,
     DatePicker,
@@ -138,6 +146,14 @@ export class App {
   ];
 
   protected readonly iconNames = Object.keys(ICONS) as IconName[];
+
+  protected readonly cardVariants: readonly CardVariant[] = [
+    'default',
+    'outlined',
+    'elevated',
+    'ghost',
+  ];
+  protected readonly cardPaddings: readonly CardPadding[] = ['none', 'sm', 'md', 'lg'];
 
   protected readonly roleOptions: RadioOption<ProfileRole>[] = [
     { label: 'Engineering', value: 'engineering', description: 'Build and ship the product' },

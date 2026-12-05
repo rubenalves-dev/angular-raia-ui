@@ -1,0 +1,14 @@
+<div
+    class="v-card"
+    [class]="`v-card--${variant()} v-card--padding-${padding()}`"
+    [class.v-card--interactive]="interactable()"
+    (click)="click.emit()"
+>
+    <ng-content select="mrj-card-header, [cardHeader]" />
+
+    <div class="v-card__body">
+        <ng-content />
+    </div>
+
+    <ng-content select="mrj-card-footer, [cardFooter]" />
+</div>

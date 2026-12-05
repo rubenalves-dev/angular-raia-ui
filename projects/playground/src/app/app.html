@@ -207,6 +207,89 @@
   </section>
 
   <section class="panel">
+    <h2>Card</h2>
+    <p class="panel__lead">
+      Cards are composed from <code>mrj-card</code>, <code>mrj-card-header</code> and
+      <code>mrj-card-footer</code>. The header and footer are projected into dedicated slots.
+    </p>
+
+    <h3 class="subheading">Variants</h3>
+    <div class="card-grid">
+      @for (value of cardVariants; track value) {
+        <mrj-card [variant]="value">
+          <mrj-card-header
+            [title]="value + ' card'"
+            description="A short description for this card variant."
+          />
+          <p>Cards share the same body, header and footer structure.</p>
+          <mrj-card-footer>
+            <button mrjButton variant="ghost" size="sm">Cancel</button>
+            <button mrjButton size="sm">Continue</button>
+          </mrj-card-footer>
+        </mrj-card>
+      }
+    </div>
+
+    <h3 class="subheading">Padding</h3>
+    <div class="card-grid">
+      @for (value of cardPaddings; track value) {
+        <mrj-card [padding]="value" variant="outlined">
+          <mrj-card-header [title]="'Padding: ' + value" />
+          <p>The internal spacing adapts to the selected padding.</p>
+        </mrj-card>
+      }
+    </div>
+
+    <h3 class="subheading">Header, body and footer</h3>
+    <div class="card-grid">
+      <mrj-card variant="elevated">
+        <mrj-card-header
+          title="Project settings"
+          description="Manage access, integrations and billing."
+        />
+        <p>
+          The header renders a title and an optional description, while the body projects
+          arbitrary content.
+        </p>
+        <mrj-card-footer align="end">
+          <button mrjButton variant="ghost" size="sm">Cancel</button>
+          <button mrjButton size="sm">Save changes</button>
+        </mrj-card-footer>
+      </mrj-card>
+
+      <mrj-card variant="default">
+        <mrj-card-header
+          title="Footer alignment"
+          description="Align the actions where you need them."
+        />
+        <p>Footers support start, center and end alignment.</p>
+        <mrj-card-footer align="center">
+          <button mrjButton variant="outline" size="sm">Learn more</button>
+        </mrj-card-footer>
+      </mrj-card>
+    </div>
+
+    <h3 class="subheading">Interactive</h3>
+    <div class="card-grid">
+      <mrj-card variant="elevated" [interactable]="true">
+        <mrj-card-header
+          title="Clickable card"
+          description="Hover to see the interactive affordance."
+        />
+        <p>Set <code>interactable</code> to signal that the whole card is actionable.</p>
+      </mrj-card>
+    </div>
+
+    <pre
+      class="snippet"
+    ><code>&lt;mrj-card variant="elevated"&gt;
+  &lt;mrj-card-header title="Title" description="Description" /&gt;
+  Body content
+  &lt;mrj-card-footer align="end"&gt;...&lt;/mrj-card-footer&gt;
+&lt;/mrj-card&gt;</code></pre>
+  </section>
+
+  <section class="panel">
     <h2>Divider</h2>
 
     <mrj-divider />
