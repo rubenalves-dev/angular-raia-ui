@@ -1,0 +1,38 @@
+<div class="v-table-wrapper" [class.has-sticky]="hasStickyColumns()">
+    <table class="v-table">
+        <thead class="v-table__head">
+            <tr class="v-table__heade-row">
+                @for (col of columns(); track trackColumn(col, $index)) {
+                <th
+                    class="v-table__head-cell"
+                    [style.width]="col.width"
+                    [style.min-width]="col.minWidth"
+                    [class.v-table__head-cell--sticky-start]="col.sticky === 'start'"
+                    [class.v-table__head-cell--sticky-end]="col.sticky === 'end'"
+                >
+                    {{(col.header || col.field) | titlecase }}
+                </th>
+                }
+            </tr>
+        </thead>
+
+        <tbody class="v-table__body">
+            @for (row of data(); track trackByFn()(row, $index)) {
+            <tr class="v-table__row">
+                @for (col of columns(); track trackColumn(col, $index)) {
+                <td
+                    class="v-table__col"
+                    [class.v-table__col--sticky-start]="col.sticky === 'start'"
+                    [class.v-table__col--sticky-end]="col.sticky === 'end'"
+                >
+                    @if (col.cellRenderer) {
+                    <mrj-table-cell-host [renderer]="col.cellRenderer" [row]="row" [colDef]="col" />
+                    } @else if (col.valueFormatter) { {{col.valueFormatter(getValue(row, col),
+                    row)}} } @else { {{getValue(row, col)}} }
+                </td>
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
