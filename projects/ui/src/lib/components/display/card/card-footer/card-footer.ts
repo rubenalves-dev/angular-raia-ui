@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
     imports: [],
-    selector: 'mrj-card mrj-card-footer, mrj-card [cardFooter]',
+    selector: 'mrj-card-footer, [cardFooter]',
     styleUrl: './card-footer.scss',
     templateUrl: './card-footer.html',
 })

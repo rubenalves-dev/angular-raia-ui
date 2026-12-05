@@ -1,754 +1,816 @@
 <main class="page">
-  <header class="page__header">
-    <h1>mrj/ui playground</h1>
-    <p>Components rendered directly from the library source.</p>
-  </header>
+    <header class="page__header">
+        <h1>mrj/ui playground</h1>
+        <p>Components rendered directly from the library source.</p>
+    </header>
 
-  <section class="panel">
-    <h2>Complete Form</h2>
-    <p class="panel__lead">
-      Every form control wrapped in the new <code>mrj-form-field</code>, with signal forms
-      validation, hints and submit handling.
-    </p>
+    <section class="panel">
+        <h2>Complete Form</h2>
+        <p class="panel__lead">
+            Every form control wrapped in the new <code>mrj-form-field</code>, with signal forms
+            validation, hints and submit handling.
+        </p>
 
-    <form class="form-demo" [formRoot]="profileForm">
-      <div class="form-demo__grid">
-        <mrj-form-field label="Full name" hint="As it should appear on your profile.">
-          <input
-            mrjInput
-            [formField]="profileForm.fullName"
-            placeholder="Ada Lovelace"
-            autocomplete="name"
-          />
-        </mrj-form-field>
+        <form class="form-demo" [formRoot]="profileForm">
+            <div class="form-demo__grid">
+                <mrj-form-field label="Full name" hint="As it should appear on your profile.">
+                    <input
+                        mrjInput
+                        [formField]="profileForm.fullName"
+                        placeholder="Ada Lovelace"
+                        autocomplete="name"
+                    />
+                </mrj-form-field>
 
-        <mrj-form-field label="Work email">
-          <input
-            mrjInput
-            type="email"
-            [formField]="profileForm.email"
-            placeholder="ada@example.com"
-            autocomplete="email"
-          />
-        </mrj-form-field>
-      </div>
+                <mrj-form-field label="Work email">
+                    <input
+                        mrjInput
+                        type="email"
+                        [formField]="profileForm.email"
+                        placeholder="ada@example.com"
+                        autocomplete="email"
+                    />
+                </mrj-form-field>
+            </div>
 
-      <mrj-form-field label="Your role">
-        <mrj-radio-group [options]="roleOptions" [formField]="profileForm.role" />
-      </mrj-form-field>
+            <mrj-form-field label="Your role">
+                <mrj-radio-group [options]="roleOptions" [formField]="profileForm.role" />
+            </mrj-form-field>
 
-      <div class="form-demo__grid">
-        <mrj-form-field label="Team size" hint="This helps us tailor your workspace.">
-          <mrj-combobox
-            [options]="teamSizeOptions"
-            [formField]="profileForm.teamSize"
-            placeholder="Pick a team size..."
-          />
-        </mrj-form-field>
+            <div class="form-demo__grid">
+                <mrj-form-field label="Team size" hint="This helps us tailor your workspace.">
+                    <mrj-combobox
+                        [options]="teamSizeOptions"
+                        [formField]="profileForm.teamSize"
+                        placeholder="Pick a team size..."
+                    />
+                </mrj-form-field>
 
-        <mrj-form-field label="Start date">
-          <mrj-date-picker [formField]="profileForm.startDate" />
-        </mrj-form-field>
-      </div>
+                <mrj-form-field label="Start date">
+                    <mrj-date-picker [formField]="profileForm.startDate" />
+                </mrj-form-field>
+            </div>
 
-      <mrj-form-field label="Plan">
-        <mrj-radio-group
-          [options]="planOptions"
-          orientation="horizontal"
-          [formField]="profileForm.plan"
-        />
-      </mrj-form-field>
+            <mrj-form-field label="Plan">
+                <mrj-radio-group
+                    [options]="planOptions"
+                    orientation="horizontal"
+                    [formField]="profileForm.plan"
+                />
+            </mrj-form-field>
 
-      <mrj-form-field label="About you" hint="A couple of sentences is plenty.">
-        <textarea
-          mrjTextarea
-          [formField]="profileForm.bio"
-          [rows]="4"
-          [autoResize]="true"
-          placeholder="What are you building?"
-        ></textarea>
-        <mrj-error kind="minLength">Please write at least 20 characters.</mrj-error>
-      </mrj-form-field>
+            <mrj-form-field label="About you" hint="A couple of sentences is plenty.">
+                <textarea
+                    mrjTextarea
+                    [formField]="profileForm.bio"
+                    [rows]="4"
+                    [autoResize]="true"
+                    placeholder="What are you building?"
+                ></textarea>
+                <mrj-error kind="minLength">Please write at least 20 characters.</mrj-error>
+            </mrj-form-field>
 
-      <div class="form-demo__checks">
-        <mrj-form-field label="Send me product updates" layout="inline">
-          <mrj-toggle [formField]="profileForm.newsletter" />
-        </mrj-form-field>
+            <div class="form-demo__checks">
+                <mrj-form-field label="Send me product updates" layout="inline">
+                    <mrj-toggle [formField]="profileForm.newsletter" />
+                </mrj-form-field>
 
-        <mrj-form-field label="Email me about new features" layout="inline">
-          <mrj-checkbox [formField]="profileForm.notifications" />
-        </mrj-form-field>
+                <mrj-form-field label="Email me about new features" layout="inline">
+                    <mrj-checkbox [formField]="profileForm.notifications" />
+                </mrj-form-field>
 
-        <mrj-form-field label="I accept the terms of service" layout="inline">
-          <mrj-checkbox [formField]="profileForm.terms" />
-        </mrj-form-field>
-      </div>
+                <mrj-form-field label="I accept the terms of service" layout="inline">
+                    <mrj-checkbox [formField]="profileForm.terms" />
+                </mrj-form-field>
+            </div>
 
-      <div class="form-demo__actions">
-        <button mrjButton type="submit" [loading]="submitting()">Create account</button>
-        <button mrjButton type="button" variant="ghost" (click)="resetProfileForm()">Reset</button>
-      </div>
+            <div class="form-demo__actions">
+                <button mrjButton type="submit" [loading]="submitting()">Create account</button>
+                <button mrjButton type="button" variant="ghost" (click)="resetProfileForm()">
+                    Reset
+                </button>
+            </div>
 
-      @if (submitted(); as value) {
-        <div class="form-demo__success" role="status">
-          <mrj-icon name="check" size="sm" />
-          <span>Thanks, {{ value.fullName }}! Your form was submitted successfully.</span>
+            @if (submitted(); as value) {
+            <div class="form-demo__success" role="status">
+                <mrj-icon name="check" size="sm" />
+                <span>Thanks, {{ value.fullName }}! Your form was submitted successfully.</span>
+            </div>
+
+            <pre class="snippet"><code>{{ submittedJson() }}</code></pre>
+            }
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Button</h2>
+
+        <div class="controls">
+            <label>
+                Variant
+                <select [value]="variant()" (change)="setVariant($event)">
+                    @for (value of variants; track value) {
+                    <option [value]="value">{{ value }}</option>
+                    }
+                </select>
+            </label>
+
+            <label>
+                Size
+                <select [value]="size()" (change)="setSize($event)">
+                    @for (value of sizes; track value) {
+                    <option [value]="value">{{ value }}</option>
+                    }
+                </select>
+            </label>
+
+            <label class="controls__check">
+                <input type="checkbox" [checked]="asLink()" (change)="setAsLink($event)" />
+                Render as &lt;a&gt;
+            </label>
+
+            <label class="controls__check">
+                <input type="checkbox" [checked]="loading()" (change)="setLoading($event)" />
+                Loading
+            </label>
+
+            <label class="controls__check">
+                <input type="checkbox" [checked]="disabled()" (change)="setDisabled($event)" />
+                Disabled
+            </label>
         </div>
 
-        <pre class="snippet"><code>{{ submittedJson() }}</code></pre>
-      }
-    </form>
-  </section>
+        <div class="preview">
+            @if (asLink()) {
+            <a
+                href="/"
+                mrjButton
+                [variant]="variant()"
+                [size]="size()"
+                [loading]="loading()"
+                [disabled]="disabled()"
+                >Button</a
+            >
+            } @else {
+            <button
+                mrjButton
+                [variant]="variant()"
+                [size]="size()"
+                [loading]="loading()"
+                [disabled]="disabled()"
+            >
+                Button
+            </button>
+            }
+        </div>
 
-  <section class="panel">
-    <h2>Button</h2>
+        <pre class="snippet"><code>{{ snippet() }}</code></pre>
+    </section>
 
-    <div class="controls">
-      <label>
-        Variant
-        <select [value]="variant()" (change)="setVariant($event)">
-          @for (value of variants; track value) {
-            <option [value]="value">{{ value }}</option>
-          }
-        </select>
-      </label>
+    <section class="panel">
+        <h2>Variants</h2>
+        <div class="row">
+            @for (value of variants; track value) {
+            <button mrjButton [variant]="value">{{ value }}</button>
+            }
+        </div>
+    </section>
 
-      <label>
-        Size
-        <select [value]="size()" (change)="setSize($event)">
-          @for (value of sizes; track value) {
-            <option [value]="value">{{ value }}</option>
-          }
-        </select>
-      </label>
+    <section class="panel">
+        <h2>Sizes</h2>
+        <div class="row">
+            @for (value of sizes; track value) {
+            <button mrjButton variant="primary" [size]="value">{{ value }}</button>
+            }
+        </div>
+    </section>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="asLink()" (change)="setAsLink($event)" />
-        Render as &lt;a&gt;
-      </label>
+    <section class="panel">
+        <h2>States</h2>
+        <div class="row">
+            <button mrjButton disabled>Disabled</button>
+            <button mrjButton loading>Loading</button>
+            <a mrjButton href="/" disabled>Disabled link</a>
+        </div>
+    </section>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="loading()" (change)="setLoading($event)" />
-        Loading
-      </label>
+    <section class="panel">
+        <h2>Badge</h2>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="disabled()" (change)="setDisabled($event)" />
-        Disabled
-      </label>
-    </div>
+        <div class="row">
+            @for (value of badgeVariants; track value) {
+            <mrj-badge [variant]="value">{{ value }}</mrj-badge>
+            }
+        </div>
 
-    <div class="preview">
-      @if (asLink()) {
-        <a
-          href="/"
-          mrjButton
-          [variant]="variant()"
-          [size]="size()"
-          [loading]="loading()"
-          [disabled]="disabled()"
-          >Button</a
-        >
-      } @else {
-        <button
-          mrjButton
-          [variant]="variant()"
-          [size]="size()"
-          [loading]="loading()"
-          [disabled]="disabled()"
-        >
-          Button
-        </button>
-      }
-    </div>
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-badge variant="success"&gt;success&lt;/mrj-badge&gt;</code></pre>
+    </section>
 
-    <pre class="snippet"><code>{{ snippet() }}</code></pre>
-  </section>
-
-  <section class="panel">
-    <h2>Variants</h2>
-    <div class="row">
-      @for (value of variants; track value) {
-        <button mrjButton [variant]="value">{{ value }}</button>
-      }
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Sizes</h2>
-    <div class="row">
-      @for (value of sizes; track value) {
-        <button mrjButton variant="primary" [size]="value">{{ value }}</button>
-      }
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>States</h2>
-    <div class="row">
-      <button mrjButton disabled>Disabled</button>
-      <button mrjButton loading>Loading</button>
-      <a mrjButton href="/" disabled>Disabled link</a>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Badge</h2>
-
-    <div class="row">
-      @for (value of badgeVariants; track value) {
-        <mrj-badge [variant]="value">{{ value }}</mrj-badge>
-      }
-    </div>
-
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-badge variant="success"&gt;success&lt;/mrj-badge&gt;</code></pre>
-  </section>
-
-  <section class="panel">
-    <h2>Card</h2>
-    <p class="panel__lead">
-      Cards are composed from <code>mrj-card</code>, <code>mrj-card-header</code> and
-      <code>mrj-card-footer</code>. The header and footer are projected into dedicated slots.
-    </p>
-
-    <h3 class="subheading">Variants</h3>
-    <div class="card-grid">
-      @for (value of cardVariants; track value) {
-        <mrj-card [variant]="value">
-          <mrj-card-header
-            [title]="value + ' card'"
-            description="A short description for this card variant."
-          />
-          <p>Cards share the same body, header and footer structure.</p>
-          <mrj-card-footer>
-            <button mrjButton variant="ghost" size="sm">Cancel</button>
-            <button mrjButton size="sm">Continue</button>
-          </mrj-card-footer>
-        </mrj-card>
-      }
-    </div>
-
-    <h3 class="subheading">Padding</h3>
-    <div class="card-grid">
-      @for (value of cardPaddings; track value) {
-        <mrj-card [padding]="value" variant="outlined">
-          <mrj-card-header [title]="'Padding: ' + value" />
-          <p>The internal spacing adapts to the selected padding.</p>
-        </mrj-card>
-      }
-    </div>
-
-    <h3 class="subheading">Header, body and footer</h3>
-    <div class="card-grid">
-      <mrj-card variant="elevated">
-        <mrj-card-header
-          title="Project settings"
-          description="Manage access, integrations and billing."
-        />
-        <p>
-          The header renders a title and an optional description, while the body projects
-          arbitrary content.
+    <section class="panel">
+        <h2>Card</h2>
+        <p class="panel__lead">
+            Cards are composed from <code>mrj-card</code>, <code>mrj-card-header</code> and
+            <code>mrj-card-footer</code>. The header and footer are projected into dedicated slots.
         </p>
-        <mrj-card-footer align="end">
-          <button mrjButton variant="ghost" size="sm">Cancel</button>
-          <button mrjButton size="sm">Save changes</button>
-        </mrj-card-footer>
-      </mrj-card>
 
-      <mrj-card variant="default">
-        <mrj-card-header
-          title="Footer alignment"
-          description="Align the actions where you need them."
-        />
-        <p>Footers support start, center and end alignment.</p>
-        <mrj-card-footer align="center">
-          <button mrjButton variant="outline" size="sm">Learn more</button>
-        </mrj-card-footer>
-      </mrj-card>
-    </div>
+        <h3 class="subheading">Variants</h3>
+        <div class="card-grid">
+            @for (value of cardVariants; track value) {
+            <mrj-card [variant]="value">
+                <mrj-card-header
+                    [title]="value + ' card'"
+                    description="A short description for this card variant."
+                />
+                <p>Cards share the same body, header and footer structure.</p>
+                <mrj-card-footer>
+                    <button mrjButton variant="ghost" size="sm">Cancel</button>
+                    <button mrjButton size="sm">Continue</button>
+                </mrj-card-footer>
+            </mrj-card>
+            }
+        </div>
 
-    <h3 class="subheading">Interactive</h3>
-    <div class="card-grid">
-      <mrj-card variant="elevated" [interactable]="true">
-        <mrj-card-header
-          title="Clickable card"
-          description="Hover to see the interactive affordance."
-        />
-        <p>Set <code>interactable</code> to signal that the whole card is actionable.</p>
-      </mrj-card>
-    </div>
+        <h3 class="subheading">Padding</h3>
+        <div class="card-grid">
+            @for (value of cardPaddings; track value) {
+            <mrj-card [padding]="value" variant="outlined">
+                <mrj-card-header [title]="'Padding: ' + value" />
+                <p>The internal spacing adapts to the selected padding.</p>
+            </mrj-card>
+            }
+        </div>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-card variant="elevated"&gt;
+        <h3 class="subheading">Header, body and footer</h3>
+        <div class="card-grid">
+            <mrj-card variant="elevated">
+                <mrj-card-header
+                    title="Project settings"
+                    description="Manage access, integrations and billing."
+                />
+                <p>
+                    The header renders a title and an optional description, while the body projects
+                    arbitrary content.
+                </p>
+                <mrj-card-footer align="end">
+                    <button mrjButton variant="ghost" size="sm">Cancel</button>
+                    <button mrjButton size="sm">Save changes</button>
+                </mrj-card-footer>
+            </mrj-card>
+
+            <mrj-card variant="default">
+                <mrj-card-header
+                    title="Footer alignment"
+                    description="Align the actions where you need them."
+                />
+                <p>Footers support start, center and end alignment.</p>
+                <mrj-card-footer align="center">
+                    <button mrjButton variant="outline" size="sm">Learn more</button>
+                </mrj-card-footer>
+            </mrj-card>
+        </div>
+
+        <h3 class="subheading">Interactive</h3>
+        <div class="card-grid">
+            <mrj-card variant="elevated" [interactable]="true" (click)="dialog.open()">
+                <div
+                    cardHeader
+                    title="Clickable card"
+                    description="Hover to see the interactive affordance."
+                ></div>
+                <p>Set <code>interactable</code> to signal that the whole card is actionable.</p>
+            </mrj-card>
+        </div>
+
+        <pre class="snippet"><code>&lt;mrj-card variant="elevated"&gt;
   &lt;mrj-card-header title="Title" description="Description" /&gt;
   Body content
   &lt;mrj-card-footer align="end"&gt;...&lt;/mrj-card-footer&gt;
 &lt;/mrj-card&gt;</code></pre>
-  </section>
+    </section>
 
-  <section class="panel">
-    <h2>Divider</h2>
+    <section class="panel">
+        <h2>Divider</h2>
 
-    <mrj-divider />
-    <mrj-divider [dashed]="true" />
-    <mrj-divider>Label</mrj-divider>
+        <mrj-divider />
+        <mrj-divider [dashed]="true" />
+        <mrj-divider>Label</mrj-divider>
 
-    <div class="row divider-demo">
-      <span>Left</span>
-      <mrj-divider orientation="vertical" />
-      <span>Right</span>
-    </div>
-
-    <pre class="snippet"><code>&lt;mrj-divider dashed /&gt;</code></pre>
-  </section>
-
-  <section class="panel">
-    <div mrjStack align="center" [gap]="2">
-      <h2>Icon</h2>
-      <mrj-badge variant="secondary">{{ iconNames.length }}</mrj-badge>
-    </div>
-
-    <div mrjGrid [cols]="8" minColWidth="5rem" [gap]="3">
-      @for (value of iconNames; track value) {
-        <div mrjStack direction="column" align="center" [gap]="1">
-          <mrj-icon [name]="value" size="lg" [label]="value" />
-          <span class="icon-name">{{ value }}</span>
+        <div class="row divider-demo">
+            <span>Left</span>
+            <mrj-divider orientation="vertical" />
+            <span>Right</span>
         </div>
-      }
-    </div>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-icon name="search" size="lg" label="Search" /&gt;</code></pre>
-  </section>
+        <pre class="snippet"><code>&lt;mrj-divider dashed /&gt;</code></pre>
+    </section>
 
-  <section class="panel">
-    <h2>Spinner</h2>
+    <section class="panel">
+        <div mrjStack align="center" [gap]="2">
+            <h2>Icon</h2>
+            <mrj-badge variant="secondary">{{ iconNames.length }}</mrj-badge>
+        </div>
 
-    <div class="row">
-      @for (value of spinnerVariants; track value) {
-        <mrj-spinner [variant]="value" [label]="value" />
-      }
-    </div>
+        <div mrjGrid [cols]="8" minColWidth="5rem" [gap]="3">
+            @for (value of iconNames; track value) {
+            <div mrjStack direction="column" align="center" [gap]="1">
+                <mrj-icon [name]="value" size="lg" [label]="value" />
+                <span class="icon-name">{{ value }}</span>
+            </div>
+            }
+        </div>
 
-    <div class="row">
-      @for (value of spinnerSizes; track value) {
-        <mrj-spinner variant="ring" [size]="value" [label]="value.toString()" />
-      }
-    </div>
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-icon name="search" size="lg" label="Search" /&gt;</code></pre>
+    </section>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-spinner variant="bars" size="lg" label="Loading" /&gt;</code></pre>
-  </section>
+    <section class="panel">
+        <h2>Spinner</h2>
 
-  <section class="panel">
-    <h2>Alert</h2>
+        <div class="row">
+            @for (value of spinnerVariants; track value) {
+            <mrj-spinner [variant]="value" [label]="value" />
+            }
+        </div>
 
-    <div mrjStack direction="column" [gap]="3">
-      @for (value of alertVariants; track value) {
+        <div class="row">
+            @for (value of spinnerSizes; track value) {
+            <mrj-spinner variant="ring" [size]="value" [label]="value.toString()" />
+            }
+        </div>
+
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-spinner variant="bars" size="lg" label="Loading" /&gt;</code></pre>
+    </section>
+
+    <section class="panel">
+        <h2>Alert</h2>
+
+        <div mrjStack direction="column" [gap]="3">
+            @for (value of alertVariants; track value) {
+            <mrj-alert
+                [variant]="value"
+                [title]="value === 'default' ? 'Heads up' : value + ' alert'"
+                description="This is an example alert rendered with the mrj-alert component."
+            />
+            }
+        </div>
+
+        @if (alertDismissed()) {
+        <div class="row">
+            <span class="icon-name">Alert dismissed.</span>
+            <button mrjButton variant="ghost" size="sm" (click)="resetAlert()">Show again</button>
+        </div>
+        } @else {
         <mrj-alert
-          [variant]="value"
-          [title]="value === 'default' ? 'Heads up' : value + ' alert'"
-          description="This is an example alert rendered with the mrj-alert component."
+            variant="warning"
+            title="Dismissable alert"
+            description="Click the close button to hide this alert."
+            [dismissable]="true"
+            (dismiss)="dismissAlert()"
         />
-      }
-    </div>
+        }
 
-    @if (alertDismissed()) {
-      <div class="row">
-        <span class="icon-name">Alert dismissed.</span>
-        <button mrjButton variant="ghost" size="sm" (click)="resetAlert()">Show again</button>
-      </div>
-    } @else {
-      <mrj-alert
-        variant="warning"
-        title="Dismissable alert"
-        description="Click the close button to hide this alert."
-        [dismissable]="true"
-        (dismiss)="dismissAlert()"
-      />
-    }
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-alert variant="success" title="Saved" description="Your changes were saved." /&gt;</code></pre>
+    </section>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-alert variant="success" title="Saved" description="Your changes were saved." /&gt;</code></pre>
-  </section>
+    <section class="panel">
+        <h2>Toast</h2>
 
-  <section class="panel">
-    <h2>Toast</h2>
+        <div class="row">
+            @for (value of toastVariants; track value) {
+            <button
+                mrjButton
+                [variant]="value === 'destructive' ? 'destructive' : 'secondary'"
+                size="sm"
+                (click)="showToast(value)"
+            >
+                Show {{ value }}
+            </button>
+            }
+            <button mrjButton variant="ghost" size="sm" (click)="clearToasts()">Clear all</button>
+        </div>
 
-    <div class="row">
-      @for (value of toastVariants; track value) {
-        <button
-          mrjButton
-          [variant]="value === 'destructive' ? 'destructive' : 'secondary'"
-          size="sm"
-          (click)="showToast(value)"
+        <mrj-toast
+            variant="info"
+            title="Static toast"
+            description="Use ToastService to show notifications dynamically."
+            [dismissable]="false"
+        />
+
+        <pre
+            class="snippet"
+        ><code>toastService.success('Saved', 'Your changes were saved.');</code></pre>
+    </section>
+
+    <section class="panel">
+        <h2>Dialog</h2>
+
+        <div class="controls">
+            <label>
+                Size
+                <select [value]="dialogSize()" (change)="setDialogSize($event)">
+                    @for (value of dialogSizes; track value) {
+                    <option [value]="value">{{ value }}</option>
+                    }
+                </select>
+            </label>
+        </div>
+
+        <div class="row">
+            <button mrjButton (click)="dialog.open()">Open dialog</button>
+            <span class="icon-name">{{ dialogOpen() ? 'Open' : 'Closed' }}</span>
+        </div>
+
+        <mrj-dialog
+            #dialog
+            [size]="dialogSize()"
+            title="Delete project"
+            description="This action cannot be undone."
+            (open)="onDialogOpen()"
+            (close)="onDialogClose()"
         >
-          Show {{ value }}
-        </button>
-      }
-      <button mrjButton variant="ghost" size="sm" (click)="clearToasts()">Clear all</button>
-    </div>
+            <p>
+                Are you sure you want to delete this project? All data will be permanently removed.
+            </p>
 
-    <mrj-toast
-      variant="info"
-      title="Static toast"
-      description="Use ToastService to show notifications dynamically."
-      [dismissable]="false"
-    />
+            <footer>
+                <button mrjButton variant="ghost" (click)="dialog.close()">Cancel</button>
+                <button mrjButton variant="destructive" (click)="dialog.close()">Delete</button>
+            </footer>
+        </mrj-dialog>
 
-    <pre
-      class="snippet"
-    ><code>toastService.success('Saved', 'Your changes were saved.');</code></pre>
-  </section>
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-dialog #dialog title="Delete project"&gt;...&lt;/mrj-dialog&gt;</code></pre>
+    </section>
 
-  <section class="panel">
-    <h2>Dialog</h2>
+    <section class="panel">
+        <h2>Date Picker</h2>
 
-    <div class="controls">
-      <label>
-        Size
-        <select [value]="dialogSize()" (change)="setDialogSize($event)">
-          @for (value of dialogSizes; track value) {
-            <option [value]="value">{{ value }}</option>
-          }
-        </select>
-      </label>
-    </div>
+        <div class="controls">
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="dateDisabled()"
+                    (change)="setDateDisabled($event)"
+                />
+                Disabled
+            </label>
 
-    <div class="row">
-      <button mrjButton (click)="dialog.open()">Open dialog</button>
-      <span class="icon-name">{{ dialogOpen() ? 'Open' : 'Closed' }}</span>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="dateInvalid()"
+                    (change)="setDateInvalid($event)"
+                />
+                Invalid
+            </label>
 
-    <mrj-dialog
-      #dialog
-      [size]="dialogSize()"
-      title="Delete project"
-      description="This action cannot be undone."
-      (open)="onDialogOpen()"
-      (close)="onDialogClose()"
-    >
-      <p>Are you sure you want to delete this project? All data will be permanently removed.</p>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="dateRequired()"
+                    (change)="setDateRequired($event)"
+                />
+                Required
+            </label>
+        </div>
 
-      <footer>
-        <button mrjButton variant="ghost" (click)="dialog.close()">Cancel</button>
-        <button mrjButton variant="destructive" (click)="dialog.close()">Delete</button>
-      </footer>
-    </mrj-dialog>
+        <div class="row">
+            <mrj-date-picker
+                [value]="dateValue()"
+                (valueChange)="setDate($event)"
+                [disabled]="dateDisabled()"
+                [invalid]="dateInvalid()"
+                [required]="dateRequired()"
+            />
+            <span class="icon-name">{{ dateValue() || 'No date selected' }}</span>
+        </div>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-dialog #dialog title="Delete project"&gt;...&lt;/mrj-dialog&gt;</code></pre>
-  </section>
+        <pre class="snippet"><code>&lt;mrj-date-picker [(value)]="date" /&gt;</code></pre>
+    </section>
 
-  <section class="panel">
-    <h2>Date Picker</h2>
+    <section class="panel">
+        <h2>Combobox</h2>
 
-    <div class="controls">
-      <label class="controls__check">
-        <input type="checkbox" [checked]="dateDisabled()" (change)="setDateDisabled($event)" />
-        Disabled
-      </label>
+        <div class="controls">
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="comboDisabled()"
+                    (change)="setComboDisabled($event)"
+                />
+                Disabled
+            </label>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="dateInvalid()" (change)="setDateInvalid($event)" />
-        Invalid
-      </label>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="comboInvalid()"
+                    (change)="setComboInvalid($event)"
+                />
+                Invalid
+            </label>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="dateRequired()" (change)="setDateRequired($event)" />
-        Required
-      </label>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="comboClearable()"
+                    (change)="setComboClearable($event)"
+                />
+                Clearable
+            </label>
+        </div>
 
-    <div class="row">
-      <mrj-date-picker
-        [value]="dateValue()"
-        (valueChange)="setDate($event)"
-        [disabled]="dateDisabled()"
-        [invalid]="dateInvalid()"
-        [required]="dateRequired()"
-      />
-      <span class="icon-name">{{ dateValue() || 'No date selected' }}</span>
-    </div>
+        <div class="row">
+            <mrj-combobox
+                [options]="comboOptions"
+                [value]="comboValue()"
+                (valueChange)="setComboValue($event)"
+                [disabled]="comboDisabled()"
+                [invalid]="comboInvalid()"
+                [clearable]="comboClearable()"
+                placeholder="Pick a fruit..."
+            />
+            <span class="icon-name">{{ comboValue() || 'No option selected' }}</span>
+        </div>
 
-    <pre class="snippet"><code>&lt;mrj-date-picker [(value)]="date" /&gt;</code></pre>
-  </section>
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-combobox [options]="options" [(value)]="value" /&gt;</code></pre>
+    </section>
 
-  <section class="panel">
-    <h2>Combobox</h2>
+    <section class="panel">
+        <h2>Toggle</h2>
 
-    <div class="controls">
-      <label class="controls__check">
-        <input type="checkbox" [checked]="comboDisabled()" (change)="setComboDisabled($event)" />
-        Disabled
-      </label>
+        <div class="controls">
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="toggleDisabled()"
+                    (change)="setToggleDisabled($event)"
+                />
+                Disabled
+            </label>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="comboInvalid()" (change)="setComboInvalid($event)" />
-        Invalid
-      </label>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="toggleInvalid()"
+                    (change)="setToggleInvalid($event)"
+                />
+                Invalid
+            </label>
+        </div>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="comboClearable()" (change)="setComboClearable($event)" />
-        Clearable
-      </label>
-    </div>
+        <div class="row">
+            <mrj-toggle
+                [(checked)]="toggleChecked"
+                [disabled]="toggleDisabled()"
+                [invalid]="toggleInvalid()"
+            />
+            <span class="icon-name">{{ toggleChecked() ? 'On' : 'Off' }}</span>
+        </div>
 
-    <div class="row">
-      <mrj-combobox
-        [options]="comboOptions"
-        [value]="comboValue()"
-        (valueChange)="setComboValue($event)"
-        [disabled]="comboDisabled()"
-        [invalid]="comboInvalid()"
-        [clearable]="comboClearable()"
-        placeholder="Pick a fruit..."
-      />
-      <span class="icon-name">{{ comboValue() || 'No option selected' }}</span>
-    </div>
+        <pre class="snippet"><code>&lt;mrj-toggle [(checked)]="checked" /&gt;</code></pre>
+    </section>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-combobox [options]="options" [(value)]="value" /&gt;</code></pre>
-  </section>
+    <section class="panel">
+        <h2>Checkbox</h2>
 
-  <section class="panel">
-    <h2>Toggle</h2>
+        <div class="controls">
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="checkboxDisabled()"
+                    (change)="setCheckboxDisabled($event)"
+                />
+                Disabled
+            </label>
 
-    <div class="controls">
-      <label class="controls__check">
-        <input type="checkbox" [checked]="toggleDisabled()" (change)="setToggleDisabled($event)" />
-        Disabled
-      </label>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="checkboxInvalid()"
+                    (change)="setCheckboxInvalid($event)"
+                />
+                Invalid
+            </label>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="toggleInvalid()" (change)="setToggleInvalid($event)" />
-        Invalid
-      </label>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="checkboxRequired()"
+                    (change)="setCheckboxRequired($event)"
+                />
+                Required
+            </label>
+        </div>
 
-    <div class="row">
-      <mrj-toggle
-        [(checked)]="toggleChecked"
-        [disabled]="toggleDisabled()"
-        [invalid]="toggleInvalid()"
-      />
-      <span class="icon-name">{{ toggleChecked() ? 'On' : 'Off' }}</span>
-    </div>
+        <div class="row">
+            <mrj-checkbox
+                [(checked)]="checkboxChecked"
+                [disabled]="checkboxDisabled()"
+                [invalid]="checkboxInvalid()"
+                [required]="checkboxRequired()"
+            />
+            <span class="icon-name">{{ checkboxChecked() ? 'Checked' : 'Unchecked' }}</span>
+        </div>
 
-    <pre class="snippet"><code>&lt;mrj-toggle [(checked)]="checked" /&gt;</code></pre>
-  </section>
+        <pre class="snippet"><code>&lt;mrj-checkbox [(checked)]="checked" /&gt;</code></pre>
+    </section>
 
-  <section class="panel">
-    <h2>Checkbox</h2>
+    <section class="panel">
+        <h2>Radio Group</h2>
 
-    <div class="controls">
-      <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="checkboxDisabled()"
-          (change)="setCheckboxDisabled($event)"
-        />
-        Disabled
-      </label>
+        <div class="controls">
+            <label>
+                Orientation
+                <select [value]="radioOrientation()" (change)="setRadioOrientation($event)">
+                    <option value="vertical">vertical</option>
+                    <option value="horizontal">horizontal</option>
+                </select>
+            </label>
 
-      <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="checkboxInvalid()"
-          (change)="setCheckboxInvalid($event)"
-        />
-        Invalid
-      </label>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="radioDisabled()"
+                    (change)="setRadioDisabled($event)"
+                />
+                Disabled
+            </label>
 
-      <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="checkboxRequired()"
-          (change)="setCheckboxRequired($event)"
-        />
-        Required
-      </label>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="radioInvalid()"
+                    (change)="setRadioInvalid($event)"
+                />
+                Invalid
+            </label>
 
-    <div class="row">
-      <mrj-checkbox
-        [(checked)]="checkboxChecked"
-        [disabled]="checkboxDisabled()"
-        [invalid]="checkboxInvalid()"
-        [required]="checkboxRequired()"
-      />
-      <span class="icon-name">{{ checkboxChecked() ? 'Checked' : 'Unchecked' }}</span>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="radioRequired()"
+                    (change)="setRadioRequired($event)"
+                />
+                Required
+            </label>
+        </div>
 
-    <pre class="snippet"><code>&lt;mrj-checkbox [(checked)]="checked" /&gt;</code></pre>
-  </section>
+        <div class="row">
+            <mrj-radio-group
+                [options]="radioOptions"
+                [(value)]="radioValue"
+                [orientation]="radioOrientation()"
+                [disabled]="radioDisabled()"
+                [invalid]="radioInvalid()"
+                [required]="radioRequired()"
+            />
+            <span class="icon-name">{{ radioValue() || 'No option selected' }}</span>
+        </div>
 
-  <section class="panel">
-    <h2>Radio Group</h2>
+        <pre
+            class="snippet"
+        ><code>&lt;mrj-radio-group [options]="options" [(value)]="value" /&gt;</code></pre>
+    </section>
 
-    <div class="controls">
-      <label>
-        Orientation
-        <select [value]="radioOrientation()" (change)="setRadioOrientation($event)">
-          <option value="vertical">vertical</option>
-          <option value="horizontal">horizontal</option>
-        </select>
-      </label>
+    <section class="panel">
+        <h2>Input</h2>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="radioDisabled()" (change)="setRadioDisabled($event)" />
-        Disabled
-      </label>
+        <div class="controls">
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="inputDisabled()"
+                    (change)="setInputDisabled($event)"
+                />
+                Disabled
+            </label>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="radioInvalid()" (change)="setRadioInvalid($event)" />
-        Invalid
-      </label>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="inputRequired()"
+                    (change)="setInputRequired($event)"
+                />
+                Required
+            </label>
+        </div>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="radioRequired()" (change)="setRadioRequired($event)" />
-        Required
-      </label>
-    </div>
+        <div class="row">
+            <input mrjInput [formField]="inputForm.name" placeholder="Name" />
+            <span class="icon-name">{{ inputModel().name || 'Empty' }}</span>
+        </div>
 
-    <div class="row">
-      <mrj-radio-group
-        [options]="radioOptions"
-        [(value)]="radioValue"
-        [orientation]="radioOrientation()"
-        [disabled]="radioDisabled()"
-        [invalid]="radioInvalid()"
-        [required]="radioRequired()"
-      />
-      <span class="icon-name">{{ radioValue() || 'No option selected' }}</span>
-    </div>
+        <pre
+            class="snippet"
+        ><code>&lt;input mrjInput [formField]="form.name" placeholder="Name" /&gt;</code></pre>
+    </section>
 
-    <pre
-      class="snippet"
-    ><code>&lt;mrj-radio-group [options]="options" [(value)]="value" /&gt;</code></pre>
-  </section>
+    <section class="panel">
+        <h2>Textarea</h2>
 
-  <section class="panel">
-    <h2>Input</h2>
+        <div class="controls">
+            <label>
+                Rows
+                <select [value]="textareaRows()" (change)="setTextareaRows($event)">
+                    @for (rows of [2, 3, 4, 6]; track rows) {
+                    <option [value]="rows">{{ rows }}</option>
+                    }
+                </select>
+            </label>
 
-    <div class="controls">
-      <label class="controls__check">
-        <input type="checkbox" [checked]="inputDisabled()" (change)="setInputDisabled($event)" />
-        Disabled
-      </label>
+            <label>
+                Resize
+                <select [value]="textareaResize()" (change)="setTextareaResize($event)">
+                    @for (resize of textareaResizeOptions; track resize) {
+                    <option [value]="resize">{{ resize }}</option>
+                    }
+                </select>
+            </label>
 
-      <label class="controls__check">
-        <input type="checkbox" [checked]="inputRequired()" (change)="setInputRequired($event)" />
-        Required
-      </label>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="textareaAutoResize()"
+                    (change)="setTextareaAutoResize($event)"
+                />
+                Auto resize
+            </label>
 
-    <div class="row">
-      <input mrjInput [formField]="inputForm.name" placeholder="Name" />
-      <span class="icon-name">{{ inputModel().name || 'Empty' }}</span>
-    </div>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="textareaDisabled()"
+                    (change)="setTextareaDisabled($event)"
+                />
+                Disabled
+            </label>
 
-    <pre
-      class="snippet"
-    ><code>&lt;input mrjInput [formField]="form.name" placeholder="Name" /&gt;</code></pre>
-  </section>
+            <label class="controls__check">
+                <input
+                    type="checkbox"
+                    [checked]="textareaRequired()"
+                    (change)="setTextareaRequired($event)"
+                />
+                Required
+            </label>
+        </div>
 
-  <section class="panel">
-    <h2>Textarea</h2>
+        <div class="row">
+            <textarea
+                mrjTextarea
+                [formField]="inputForm.bio"
+                [rows]="textareaRows()"
+                [resize]="textareaResize()"
+                [autoResize]="textareaAutoResize()"
+                placeholder="Biography"
+            ></textarea>
+            <span class="icon-name">{{ inputModel().bio || 'Empty' }}</span>
+        </div>
 
-    <div class="controls">
-      <label>
-        Rows
-        <select [value]="textareaRows()" (change)="setTextareaRows($event)">
-          @for (rows of [2, 3, 4, 6]; track rows) {
-            <option [value]="rows">{{ rows }}</option>
-          }
-        </select>
-      </label>
+        <pre
+            class="snippet"
+        ><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
+    </section>
 
-      <label>
-        Resize
-        <select [value]="textareaResize()" (change)="setTextareaResize($event)">
-          @for (resize of textareaResizeOptions; track resize) {
-            <option [value]="resize">{{ resize }}</option>
-          }
-        </select>
-      </label>
+    <section class="panel">
+        <h2>Tooltip</h2>
+        <p class="panel__lead">
+            Standalone tooltips each wait for their own delay. The grouped demo provides a
+            <code>TooltipContextService</code>, so once one tooltip is active its neighbours open
+            faster.
+        </p>
 
-      <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="textareaAutoResize()"
-          (change)="setTextareaAutoResize($event)"
-        />
-        Auto resize
-      </label>
+        <div class="row">
+            <button mrjButton variant="secondary" mrjTooltip="Independent tooltip">
+                Independent
+            </button>
+            <button mrjButton variant="outline" mrjTooltip="Slower tooltip" [tooltipDelay]="1000">
+                Slow delay
+            </button>
+            <button mrjButton variant="ghost" mrjTooltip="Another independent tooltip">
+                Independent
+            </button>
+        </div>
 
-      <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="textareaDisabled()"
-          (change)="setTextareaDisabled($event)"
-        />
-        Disabled
-      </label>
+        <mrj-divider>Shared context</mrj-divider>
 
-      <label class="controls__check">
-        <input
-          type="checkbox"
-          [checked]="textareaRequired()"
-          (change)="setTextareaRequired($event)"
-        />
-        Required
-      </label>
-    </div>
+        <app-tooltip-context-demo />
 
-    <div class="row">
-      <textarea
-        mrjTextarea
-        [formField]="inputForm.bio"
-        [rows]="textareaRows()"
-        [resize]="textareaResize()"
-        [autoResize]="textareaAutoResize()"
-        placeholder="Biography"
-      ></textarea>
-      <span class="icon-name">{{ inputModel().bio || 'Empty' }}</span>
-    </div>
+        <pre
+            class="snippet"
+        ><code>&lt;button mrjButton mrjTooltip="Save changes"&gt;Save&lt;/button&gt;</code></pre>
+    </section>
 
-    <pre class="snippet"><code>&lt;textarea mrjTextarea [formField]="form.bio" /&gt;</code></pre>
-  </section>
-
-  <section class="panel">
-    <h2>Tooltip</h2>
-    <p class="panel__lead">
-      Standalone tooltips each wait for their own delay. The grouped demo provides a
-      <code>TooltipContextService</code>, so once one tooltip is active its neighbours open faster.
-    </p>
-
-    <div class="row">
-      <button mrjButton variant="secondary" mrjTooltip="Independent tooltip">Independent</button>
-      <button mrjButton variant="outline" mrjTooltip="Slower tooltip" [tooltipDelay]="1000">
-        Slow delay
-      </button>
-      <button mrjButton variant="ghost" mrjTooltip="Another independent tooltip">Independent</button>
-    </div>
-
-    <mrj-divider>Shared context</mrj-divider>
-
-    <app-tooltip-context-demo />
-
-    <pre
-      class="snippet"
-    ><code>&lt;button mrjButton mrjTooltip="Save changes"&gt;Save&lt;/button&gt;</code></pre>
-  </section>
-
-  <mrj-toast-container />
+    <mrj-toast-container />
 </main>
