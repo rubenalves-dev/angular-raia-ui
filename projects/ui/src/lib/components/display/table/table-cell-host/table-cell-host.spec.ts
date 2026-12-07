@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TableCellHost } from './table-cell-host';
 
 describe('TableCellHost', () => {
-    let component: TableCellHost;
-    let fixture: ComponentFixture<TableCellHost>;
+    let component: TableCellHost<unknown>;
+    let fixture: ComponentFixture<TableCellHost<unknown>>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({

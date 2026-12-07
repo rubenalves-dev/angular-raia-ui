@@ -1,0 +1,16 @@
+<div class="v-table__actions">
+    @for (action of actions(); track action.id) {
+    <button
+        mrjButton
+        [variant]="action.variant ?? 'outline'"
+        [size]="action.icon && !action.label ? 'icon' : 'sm'"
+        [disabled]="isDisabled(action)"
+        [mrjTooltip]="action.tooltip ?? action.label ?? action.id"
+        (click)="handleClick(action, $event)"
+    >
+        @if (action.icon) {
+        <mrj-icon [name]="action.icon" size="xs" />
+        } {{action.label}}
+    </button>
+    }
+</div>

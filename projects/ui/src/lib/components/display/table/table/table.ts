@@ -1,10 +1,12 @@
 import { TitleCasePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { TooltipContextService } from '../../../../services/tooltip-context/tooltip-context.service';
 import { TableCellHost } from '../table-cell-host/table-cell-host';
-import { ColumnDef } from '../types/column-def';
+import { ColumnDef } from '../utils/column-def';
 
 @Component({
     imports: [TitleCasePipe, TableCellHost],
+    providers: [TooltipContextService],
     selector: 'mrj-table',
     styleUrl: './table.scss',
     templateUrl: './table.html',

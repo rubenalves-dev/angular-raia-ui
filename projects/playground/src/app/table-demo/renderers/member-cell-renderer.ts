@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CellRenderer, CellRendererParams } from 'ui';
 import { TeamMember } from '../table-demo.types';
 
@@ -58,11 +58,11 @@ import { TeamMember } from '../table-demo.types';
     `,
 })
 export class MemberCellRenderer implements CellRenderer<TeamMember> {
-    protected readonly params = signal<CellRendererParams<TeamMember> | null>(null);
+    readonly params = input.required<CellRendererParams<TeamMember>>();
 
-    init(params: CellRendererParams<TeamMember>): void {
-        this.params.set(params);
-    }
+    // init(params: CellRendererParams<TeamMember>): void {
+    //     this.params.set(params);
+    // }
 
     protected initials(name: string): string {
         return name

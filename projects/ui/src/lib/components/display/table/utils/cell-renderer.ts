@@ -1,3 +1,4 @@
+import { InputSignal } from '@angular/core';
 import { ColumnDef } from './column-def';
 
 export interface CellRendererParams<T> {
@@ -8,6 +9,6 @@ export interface CellRendererParams<T> {
 }
 
 export interface CellRenderer<T = unknown> {
-    init(params: CellRendererParams<T>): void;
-    refresh?(params: CellRendererParams<T>): boolean;
+    readonly params: InputSignal<CellRendererParams<T>>;
+    init?: (params: CellRendererParams<T>) => void | undefined;
 }

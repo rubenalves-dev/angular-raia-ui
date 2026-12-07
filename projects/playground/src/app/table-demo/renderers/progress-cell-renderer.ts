@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { CellRenderer, CellRendererParams } from 'ui';
 import { TeamMember } from '../table-demo.types';
 
@@ -67,14 +67,14 @@ import { TeamMember } from '../table-demo.types';
     `,
 })
 export class ProgressCellRenderer implements CellRenderer<TeamMember> {
-    protected readonly params = signal<CellRendererParams<TeamMember> | null>(null);
+    readonly params = input.required<CellRendererParams<TeamMember>>();
 
     protected readonly value = computed(() => Number(this.params()?.value ?? 0));
     protected readonly label = computed(
         () => (this.params()?.params?.['label'] as string | undefined) ?? 'Progress',
     );
 
-    init(params: CellRendererParams<TeamMember>): void {
-        this.params.set(params);
-    }
+    // init(params: CellRendererParams<TeamMember>): void {
+    //     this.params.set(params);
+    // }
 }

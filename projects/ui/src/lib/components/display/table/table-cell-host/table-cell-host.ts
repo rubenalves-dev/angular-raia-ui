@@ -7,8 +7,8 @@ import {
     viewChild,
     ViewContainerRef,
 } from '@angular/core';
-import { CellRenderer, CellRendererParams } from '../types/cell-renderer';
-import { ColumnDef } from '../types/column-def';
+import { CellRenderer, CellRendererParams } from '../utils/cell-renderer';
+import { ColumnDef } from '../utils/column-def';
 
 @Component({
     imports: [],
@@ -43,18 +43,11 @@ export class TableCellHost<T> {
             };
 
             const instance = this.componentRef.instance;
-            if (this.isCellRenderer(instance)) {
-                instance.init(params);
+            if ('init' in instance && !!instance.init && typeof instance.init === 'function') {
+                instance.init?.(params);
             } else {
-                throw new SyntaxError(`
-                    \`instance\` is not allowed to not implement interface \`CellRenderer\`.
-                    This error appears when trying to render a datagrid cell using a custom renderer without the proper implementation.
-                    `);
+                this.componentRef.setInput('params', params);
             }
         });
-    }
-
-    private isCellRenderer(obj: unknown): obj is CellRenderer<T> {
-        return typeof obj === 'object' && !!obj && 'init' in obj && typeof obj.init === 'function';
     }
 }

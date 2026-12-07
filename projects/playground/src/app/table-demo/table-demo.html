@@ -3,7 +3,19 @@
     <p class="panel__lead">
         <code>mrj-table</code> renders rows from a <code>data</code> array and <code>columns</code>
         definitions. Each cell falls back to the raw field value, a
-        <code>valueFormatter</code>, or a custom <code>cellRenderer</code>.
+        <code>valueFormatter</code>, or a custom <code>cellRenderer</code>. Columns are assembled
+        with <code>TableColumnBuilder</code>, which appends an action column when actions are
+        registered.
+    </p>
+
+    <p class="panel__lead">
+        Row actions are declared with <code>addAction</code> / <code>addActions</code>; each table
+        below gets the same set so you can try view, edit, suspend and delete.
+        @if (lastAction()) {
+            <span
+                >Last action: <strong>{{ lastAction() }}</strong></span
+            >
+        }
     </p>
 
     <h3 class="subheading">Raw fields</h3>
@@ -22,13 +34,13 @@
 
     <h3 class="subheading">Sticky columns</h3>
     <p class="panel__lead">
-        The member column is pinned to the start and the status column to the end while the table
+        The member column is pinned to the start and the actions column to the end while the table
         scrolls horizontally.
     </p>
     <mrj-table [data]="members" [columns]="stickyColumns" />
 
-    <pre class="snippet"><code>&lt;mrj-table [data]="members" [columns]="columns" /&gt;
-
-// column with a custom renderer
-{{ '{' }} field: 'status', cellRenderer: StatusCellRenderer {{ '}' }}</code></pre>
+    <pre class="snippet"><code>const columns = new TableColumnBuilder&lt;TeamMember&gt;()
+    .addColumn({{ '{' }} field: 'status', cellRenderer: StatusCellRenderer {{ '}' }})
+    .addAction({{ '{' }} id: 'edit', label: 'Edit', icon: 'pencil', onClick: edit {{ '}' }})
+    .build();</code></pre>
 </section>

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { ColumnDef, Table } from 'ui';
+import { Component, signal } from '@angular/core';
+import { ActionDef, Table, TableColumnBuilder } from 'ui';
 import { MemberCellRenderer } from './renderers/member-cell-renderer';
 import { ProgressCellRenderer } from './renderers/progress-cell-renderer';
 import { StatusCellRenderer } from './renderers/status-cell-renderer';
@@ -19,6 +19,8 @@ const currencyFormatter = new Intl.NumberFormat('en', {
     templateUrl: './table-demo.html',
 })
 export class TableDemo {
+    protected readonly lastAction = signal<string | null>(null);
+
     protected readonly members: TeamMember[] = [
         {
             id: 1,
@@ -72,57 +74,95 @@ export class TableDemo {
         },
     ];
 
-    protected readonly basicColumns: ColumnDef<TeamMember>[] = [
-        { field: 'name', header: 'Member', width: '14rem' },
-        { field: 'role' },
-        { field: 'email', minWidth: '14rem' },
-        { field: 'joined' },
+    private readonly memberActions: ActionDef<TeamMember>[] = [
+        {
+            id: 'view',
+            icon: 'eye',
+            onClick: (row) => this.handleAction('View', row),
+        },
+        {
+            id: 'edit',
+            icon: 'pencil',
+            onClick: (row) => this.handleAction('Edit', row),
+        },
+        {
+            id: 'suspend',
+            icon: 'ban',
+            visible: (row) => row.status !== 'suspended',
+            onClick: (row) => this.handleAction('Suspend', row),
+        },
+        {
+            id: 'delete',
+            icon: 'trash',
+            variant: 'destructive',
+            onClick: (row) => this.handleAction('Delete', row),
+        },
     ];
 
-    protected readonly formatterColumns: ColumnDef<TeamMember>[] = [
-        { field: 'name', header: 'Member' },
-        {
+    protected readonly basicColumns = new TableColumnBuilder<TeamMember>()
+        .addColumn({ field: 'name', header: 'Member', width: '14rem' })
+        .addColumn({ field: 'role' })
+        .addColumn({ field: 'email', minWidth: '14rem' })
+        .addColumn({ field: 'joined' })
+        .addActions(this.memberActions)
+        .build();
+
+    protected readonly formatterColumns = new TableColumnBuilder<TeamMember>()
+        .addColumn({ field: 'name', header: 'Member' })
+        .addColumn({
             field: 'joined',
             header: 'Joined',
             valueFormatter: (value) => dateFormatter.format(new Date(String(value))),
-        },
-        {
+        })
+        .addColumn({
             field: 'salary',
             header: 'Salary',
             valueFormatter: (value) => currencyFormatter.format(Number(value)),
-        },
-        { field: 'progress', header: 'Onboarding', valueFormatter: (value) => `${value}%` },
-    ];
+        })
+        .addColumn({
+            field: 'progress',
+            header: 'Onboarding',
+            valueFormatter: (value) => `${value}%`,
+        })
+        .addActions(this.memberActions)
+        .build();
 
-    protected readonly rendererColumns: ColumnDef<TeamMember>[] = [
-        {
+    protected readonly rendererColumns = new TableColumnBuilder<TeamMember>()
+        .addColumn({
             field: 'name',
             header: 'Member',
             cellRenderer: MemberCellRenderer,
             width: '16rem',
-        },
-        {
+        })
+        .addColumn({
             field: 'status',
             header: 'Status',
             cellRenderer: StatusCellRenderer,
             width: '9rem',
-        },
-        {
+        })
+        .addColumn({
             field: 'progress',
             header: 'Onboarding',
             cellRenderer: ProgressCellRenderer,
             cellRendererParams: { label: 'Onboarding' },
             width: '12rem',
-        },
-    ];
+        })
+        .addActions(this.memberActions)
+        .build();
 
-    protected readonly stickyColumns: ColumnDef<TeamMember>[] = [
-        { field: 'name', header: 'Member', sticky: 'start', width: '13rem' },
-        { field: 'email', minWidth: '16rem' },
-        { field: 'role', minWidth: '10rem' },
-        { field: 'joined', minWidth: '10rem' },
-        { field: 'progress', minWidth: '10rem' },
-        { field: 'salary', minWidth: '10rem' },
-        { field: 'status', header: 'Status', sticky: 'end', width: '9rem' },
-    ];
+    protected readonly stickyColumns = new TableColumnBuilder<TeamMember>()
+        .addColumn({ field: 'name', header: 'Member', sticky: 'start', width: '13rem' })
+        .addColumn({ field: 'email', minWidth: '16rem' })
+        .addColumn({ field: 'role', minWidth: '10rem' })
+        .addColumn({ field: 'joined', minWidth: '10rem' })
+        .addColumn({ field: 'progress', minWidth: '10rem' })
+        .addColumn({ field: 'salary', minWidth: '10rem' })
+        .addColumn({ field: 'status', header: 'Status', width: '9rem' })
+        .addActions(this.memberActions)
+        .with({ header: 'Actions', sticky: 'end', minWidth: '14rem' })
+        .build();
+
+    private handleAction(action: string, row: TeamMember) {
+        this.lastAction.set(`${action} · ${row.name}`);
+    }
 }
