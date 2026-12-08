@@ -1,0 +1,36 @@
+.v-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--avatar-size);
+    block-size: var(--avatar-size);
+    flex-shrink: 0;
+    overflow: hidden;
+    user-select: none;
+    font-family: var(--font-family);
+    font-size: var(--avatar-font);
+    font-weight: var(--font-semibold);
+    color: var(--on-avatar, var(--on-surface));
+    background-color: var(--avatar, var(--surface));
+    border: 1px solid var(--border);
+
+    &--square {
+        border-radius: var(--radius-sm);
+    }
+
+    &--circle {
+        border-radius: 50%;
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    &__initials {
+        letter-spacing: 0.02em;
+        line-height: 1;
+    }
+}

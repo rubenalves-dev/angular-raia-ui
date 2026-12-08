@@ -12,6 +12,7 @@ import {
 import {
   Alert,
   AlertVariant,
+  Avatar,
   Badge,
   BadgeVariant,
   Button,
@@ -106,6 +107,7 @@ export class TooltipContextDemo {}
   selector: 'app-root',
   imports: [
     Alert,
+    Avatar,
     Badge,
     Button,
     Card,

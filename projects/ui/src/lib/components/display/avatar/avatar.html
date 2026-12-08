@@ -1,0 +1,19 @@
+<span
+    [class]="classes()"
+    [style.--avatar-size]="`${pixelSize()}px`"
+    [style.--avatar-font]="fontSize()"
+    [ariaLabel]="alt || name || 'Avatar'"
+>
+    @if (showImage()) {
+    <img
+        class="v-avatar__img"
+        [src]="src()"
+        [alt]="alt || name || ''"
+        (error)="hasImageError.set(true)"
+    />
+    } @else if (computedInitials()) {
+    <span class="v-avatar__initials">{{computedInitials()}}</span>
+    } @else {
+    <mrj-icon name="user" [size]="iconSize()" />
+    }
+</span>
